@@ -1,85 +1,4 @@
-# Hotel Management System
-## Project Setup & Installation Guide
 
-Welcome to the Hotel Management System project!
-
-Follow these instructions to configure the development environment, install the required libraries, generate the PySide6 interface files, and run the application.
-
----
-
-## 1. Clone the GitHub Repository
-
-Open a terminal and execute:
-
-```bash
-git clone https://github.com/USERNAME/Hotel-Management-System.git
-```
-
-Replace `USERNAME` with the GitHub repository owner's username.
-
-Open the cloned project folder using PyCharm.
-
-## 2. Configure the Python Environment
-
-**Important:** The virtual environment (`.venv`) is not included in the GitHub repository. Each developer must create their own.
-
-Open the PyCharm terminal at the project root and execute:
-
-```bash
-python -m venv .venv
-```
-
-Activate the virtual environment (Windows):
-
-```bash
-.venv\Scripts\activate
-```
-
-## 3. Install All Required Libraries
-
-Install all project dependencies using:
-
-```bash
-pip install -r requirements.txt
-```
-
-This will install the required libraries, including PySide6, face_recognition, OpenCV, and other project dependencies.
-
-**Note:** If `face_recognition` or `dlib` installation fails, additional Windows setup may be required.
-
-## 4. Configure Environment Variables (Supabase)
-
-The `.env` file is not included in GitHub for security reasons.
-
-1. Find `.env.example` in the project root.
-2. Create a copy of this file.
-3. Rename the copied file to `.env`.
-4. Add the required Supabase credentials.
-
-Example:
-
-```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_KEY=your_publishable_key
-```
-
-Use the Supabase project credentials shared with the team. Never commit your `.env` file or expose secret/service-role keys.
-
-## 5. Generate PySide6 UI Files
-
-**Important:** Execute these commands from the project root directory, with your virtual environment activated.
-
-These commands convert Qt Designer `.ui` files into Python files.
-
-### Main Window
-
-```bash
-pyside6-uic --from-imports UI/main_window/MainWindow.ui -o UI/main_window/MainWindow_UI.py
-```
-
-### Application Pages
-
-```bash
 pyside6-uic --from-imports UI/pages/Home/HomePage.ui -o UI/pages/Home/HomePage_UI.py
 
 pyside6-uic --from-imports UI/pages/Reservations/ReservationsPage.ui -o UI/pages/Reservations/ReservationsPage_UI.py
@@ -93,21 +12,11 @@ pyside6-uic --from-imports UI/pages/CheckIn/CheckInPage.ui -o UI/pages/CheckIn/C
 pyside6-uic --from-imports UI/pages/Reports/ReportsPage.ui -o UI/pages/Reports/ReportsPage_UI.py
 
 pyside6-uic --from-imports UI/pages/Settings/SettingsPage.ui -o UI/pages/Settings/SettingsPage_UI.py
-```
 
-## 6. Generate Qt Resource Files
 
-These commands convert `.qrc` resource files into Python modules.
 
-### Main Window
 
-```bash
-pyside6-rcc UI/main_window/MainWindow_Resources.qrc -o UI/main_window/MainWindow_Resources_rc.py
-```
 
-### Application Pages
-
-```bash
 pyside6-rcc UI/pages/Home/HomePage_Resources.qrc -o UI/pages/Home/HomePage_Resources_rc.py
 
 pyside6-rcc UI/pages/Reservations/ReservationsPage_Resources.qrc -o UI/pages/Reservations/ReservationsPage_Resources_rc.py
@@ -121,30 +30,7 @@ pyside6-rcc UI/pages/CheckIn/CheckInPage_Resources.qrc -o UI/pages/CheckIn/Check
 pyside6-rcc UI/pages/Reports/ReportsPage_Resources.qrc -o UI/pages/Reports/ReportsPage_Resources_rc.py
 
 pyside6-rcc UI/pages/Settings/SettingsPage_Resources.qrc -o UI/pages/Settings/SettingsPage_Resources_rc.py
-```
 
-## 7. Run the Application
-
-Once all previous steps are completed, run the project's entry-point Python file from PyCharm.
-
-For example, if the entry point is `main.py`:
-
-```bash
-python main.py
-```
-
----
-
-## Important Reminders
-
-- Always activate your `.venv` before installing libraries or running the project.
-- Never upload `.venv` or `.env` to GitHub.
-- Do not modify the generated `*_UI.py` or `*_Resources_rc.py` files manually. Modify the corresponding `.ui` or `.qrc` files instead, then regenerate them.
-- Always pull the latest changes before starting your work:
-
-```bash
-git pull origin main
-```
 
 - Commit and push your changes regularly.
 - Work on your assigned files or feature branches to avoid conflicts with other team members.
