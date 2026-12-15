@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="Images">
+    <file>../../Images/quick_icon.png</file>
+    <file>../../Images/settings_icon.png</file>
+    <file>../../Images/settings2_icon.png</file>
+  </qresource>
+</RCC>

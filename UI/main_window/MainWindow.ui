@@ -1,0 +1,2741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1352</width>
+    <height>768</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">#SideBar{
+	background-color:red;
+}
+
+QWidget {
+    font-family: &quot;Inter&quot;;
+    font-size: 14px;
+    color: #FFFFFF;
+}
+
+* {
+	padding : 0;
+	margin : 0;
+}</string>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="CustomSideBarWidgetBackground" name="sideBar" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>200</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>200</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">#sideBar{
+	background-color:#0b0b34;
+	border: 1px solid rgba(90, 77, 220, 90);
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_29">
+       <property name="spacing">
+        <number>40</number>
+       </property>
+       <property name="topMargin">
+        <number>50</number>
+       </property>
+       <item>
+        <widget class="QWidget" name="widget_31" native="true">
+         <layout class="QVBoxLayout" name="verticalLayout_31">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="logo">
+            <property name="minimumSize">
+             <size>
+              <width>100</width>
+              <height>100</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>150</width>
+              <height>100</height>
+             </size>
+            </property>
+            <property name="text">
+             <string/>
+            </property>
+            <property name="pixmap">
+             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/logo.png</pixmap>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item alignment="Qt::AlignmentFlag::AlignTop">
+           <widget class="QWidget" name="widget_30" native="true">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_30">
+             <property name="spacing">
+              <number>15</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="homeBtn">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>46</height>
+                </size>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton#homeBtn {
+    border-width: 1px;
+    border-style: solid;
+	border-color:transparent;
+    border-radius: 14px;
+    min-height: 44px;
+    padding-left: 20px;
+	color : #aa9cfc;
+    font-size: 15px;
+    text-align: left;
+
+}
+
+QPushButton#homeBtn:checked {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0    #7640FC,
+        stop:0.3  #4C16EE,
+        stop:0.55 #3A13BF,
+        stop:0.8  #270F82,
+        stop:1    #290F84
+    );
+    	border: 1px solid #663BFF;
+		color:#fff;
+}</string>
+               </property>
+               <property name="text">
+                <string>  Home</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/home_icon.png</normaloff>
+                 <normalon>:/Images/Images/home2_icon.png</normalon>:/Images/Images/home_icon.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+               <property name="autoExclusive">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="reservationBtn">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton#reservationBtn {
+    border-width: 1px;
+    border-style: solid;
+	border-color:transparent;
+    border-radius: 14px;
+    min-height: 44px;
+    padding-left: 20px;
+	color : #aa9cfc;
+    font-size: 15px;
+    text-align: left;
+}
+
+QPushButton#reservationBtn:checked {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0    #7640FC,
+        stop:0.3  #4C16EE,
+        stop:0.55 #3A13BF,
+        stop:0.8  #270F82,
+        stop:1    #290F84
+    );
+    border: 1px solid #663BFF;
+		color:#fff;
+}</string>
+               </property>
+               <property name="text">
+                <string>  Reservations</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/booking_icon.png</normaloff>
+                 <normalon>:/Images/Images/booking2_icon.png</normalon>:/Images/Images/booking_icon.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="autoExclusive">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="searchBtn">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton#searchBtn {
+    border-width: 1px;
+    border-style: solid;
+	border-color:transparent;
+    border-radius: 14px;
+    min-height: 44px;
+    padding-left: 20px;
+	color : #aa9cfc;
+    font-size: 15px;
+    text-align: left;
+}
+
+QPushButton#searchBtn:checked {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0    #7640FC,
+        stop:0.3  #4C16EE,
+        stop:0.55 #3A13BF,
+        stop:0.8  #270F82,
+        stop:1    #290F84
+    );
+    border: 1px solid #663BFF;
+		color:#fff;
+}</string>
+               </property>
+               <property name="text">
+                <string>  Search Client</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/face_scanner_icon.png</normaloff>
+                 <normalon>:/Images/Images/face_scanner2_icon.png</normalon>:/Images/Images/face_scanner_icon.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>25</width>
+                 <height>25</height>
+                </size>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="autoExclusive">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="guestsBtn">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton#guestsBtn {
+    border-width: 1px;
+    border-style: solid;
+	border-color:transparent;
+    border-radius: 14px;
+    min-height: 44px;
+    padding-left: 20px;
+	color : #aa9cfc;
+    font-size: 15px;
+    text-align: left;
+}
+
+QPushButton#guestsBtn:checked {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0    #7640FC,
+        stop:0.3  #4C16EE,
+        stop:0.55 #3A13BF,
+        stop:0.8  #270F82,
+        stop:1    #290F84
+    );
+   border: 1px solid #663BFF;
+		color:#fff;
+}</string>
+               </property>
+               <property name="text">
+                <string>  Guests</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/group_icon.png</normaloff>
+                 <normalon>:/Images/Images/group2_icon.png</normalon>:/Images/Images/group_icon.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>25</width>
+                 <height>25</height>
+                </size>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="autoExclusive">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="checkInBtn">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton#checkInBtn {
+    border-width: 1px;
+    border-style: solid;
+	border-color:transparent;
+    border-radius: 14px;
+    min-height: 44px;
+    padding-left: 20px;
+	color : #aa9cfc;
+    font-size: 15px;
+    text-align: left;
+}
+
+QPushButton#checkInBtn:checked {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0    #7640FC,
+        stop:0.3  #4C16EE,
+        stop:0.55 #3A13BF,
+        stop:0.8  #270F82,
+        stop:1    #290F84
+    );
+    border: 1px solid #663BFF;
+		color:#fff;
+}</string>
+               </property>
+               <property name="text">
+                <string>  Chec-in</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/billing_icon.png</normaloff>
+                 <normalon>:/Images/Images/billing2_icon.png</normalon>:/Images/Images/billing_icon.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>25</width>
+                 <height>25</height>
+                </size>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="autoExclusive">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="reportsBtn">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton#reportsBtn {
+    border-width: 1px;
+    border-style: solid;
+	border-color:transparent;
+    border-radius: 14px;
+    min-height: 44px;
+    padding-left: 20px;
+	color : #aa9cfc;
+    font-size: 15px;
+    text-align: left;
+}
+
+QPushButton#reportsBtn:checked {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0    #7640FC,
+        stop:0.3  #4C16EE,
+        stop:0.55 #3A13BF,
+        stop:0.8  #270F82,
+        stop:1    #290F84
+    );
+   border: 1px solid #663BFF;
+		color:#fff;
+}</string>
+               </property>
+               <property name="text">
+                <string>  Reports</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/report_icon.png</normaloff>
+                 <normalon>:/Images/Images/report2_icon.png</normalon>:/Images/Images/report_icon.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>25</width>
+                 <height>25</height>
+                </size>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="autoExclusive">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="settingsBtn">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton#settingsBtn {
+    border-width: 1px;
+    border-style: solid;
+	border-color:transparent;
+    border-radius: 14px;
+    min-height: 44px;
+    padding-left: 20px;
+	color : #aa9cfc;
+    font-size: 15px;
+    text-align: left;
+}
+
+QPushButton#settingsBtn:checked {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0    #7640FC,
+        stop:0.3  #4C16EE,
+        stop:0.55 #3A13BF,
+        stop:0.8  #270F82,
+        stop:1    #290F84
+    );
+    border: 1px solid #663BFF;
+		color:#fff;
+}</string>
+               </property>
+               <property name="text">
+                <string>  Settings</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/settings_icon.png</normaloff>
+                 <normalon>:/Images/Images/settings2_icon.png</normalon>:/Images/Images/settings_icon.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="autoExclusive">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="main_content" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color:#070a23</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QWidget" name="header" native="true">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>80</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_23">
+          <property name="topMargin">
+           <number>20</number>
+          </property>
+          <property name="rightMargin">
+           <number>20</number>
+          </property>
+          <property name="bottomMargin">
+           <number>10</number>
+          </property>
+          <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
+           <widget class="QWidget" name="widget_13" native="true">
+            <layout class="QVBoxLayout" name="verticalLayout_28">
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item alignment="Qt::AlignmentFlag::AlignVCenter">
+              <widget class="QLabel" name="label_58">
+               <property name="styleSheet">
+                <string notr="true">font: 600 16pt &quot;Inter 24pt 20pt Medium&quot;;</string>
+               </property>
+               <property name="text">
+                <string>Welcome Back, Admin</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_59">
+               <property name="styleSheet">
+                <string notr="true">color : #9c98d5;
+font-size : 13px</string>
+               </property>
+               <property name="text">
+                <string>Manage your hotel with ease and effeciency</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item alignment="Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTop">
+           <widget class="QWidget" name="widget_26" native="true">
+            <layout class="QHBoxLayout" name="horizontalLayout_24">
+             <property name="spacing">
+              <number>20</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="pushButton_4">
+               <property name="styleSheet">
+                <string notr="true">border : none;
+padding:5px 0;</string>
+               </property>
+               <property name="text">
+                <string>  Mon, Apr 28,2026</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/calendar_icon.png</normaloff>:/Images/Images/calendar_icon.png</iconset>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="widget_29" native="true">
+               <property name="minimumSize">
+                <size>
+                 <width>1</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>1</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color:rgba(90, 77, 220, 90);</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButton_13">
+               <property name="styleSheet">
+                <string notr="true">border : none;
+padding:5px 0;</string>
+               </property>
+               <property name="text">
+                <string>  14:37:20</string>
+               </property>
+               <property name="icon">
+                <iconset resource="MainWindow_Resources.qrc">
+                 <normaloff>:/Images/Images/time_icon.png</normaloff>:/Images/Images/time_icon.png</iconset>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="widget_28" native="true">
+               <property name="maximumSize">
+                <size>
+                 <width>1</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color:rgba(90, 77, 220, 90);</string>
+               </property>
+              </widget>
+             </item>
+             <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignVCenter">
+              <widget class="QWidget" name="account" native="true">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">#account{
+	border-radius : 10px;
+	background-color :rgba(142, 12, 255, 20);
+	padding : 2px 10px 
+}
+
+#account *{
+	background-color : transparent
+}</string>
+               </property>
+               <layout class="QHBoxLayout" name="horizontalLayout_25">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>20</number>
+                </property>
+                <property name="rightMargin">
+                 <number>20</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>9</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="label_60">
+                  <property name="minimumSize">
+                   <size>
+                    <width>35</width>
+                    <height>35</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>35</width>
+                    <height>35</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">border-radius : 5px</string>
+                  </property>
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="pixmap">
+                   <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/haider_photo.png</pixmap>
+                  </property>
+                  <property name="scaledContents">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_61">
+                  <property name="styleSheet">
+                   <string notr="true">font: 500 10pt &quot;Inter 24pt&quot;;</string>
+                  </property>
+                  <property name="text">
+                   <string>Admin</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QStackedWidget" name="stackedWidget">
+         <widget class="QWidget" name="homePage">
+          <layout class="QHBoxLayout" name="horizontalLayout_12">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QWidget" name="body" native="true">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="styleSheet">
+              <string notr="true"/>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_2">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="rightMargin">
+               <number>15</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="CustomWidgetBackground" name="hero_banner" native="true">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>370</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background-color:#0b0b34;</string>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_3">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QWidget" name="widget_4" native="true">
+                   <property name="maximumSize">
+                    <size>
+                     <width>620</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">background:transparent</string>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_4">
+                    <property name="spacing">
+                     <number>0</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>9</number>
+                    </property>
+                    <item alignment="Qt::AlignmentFlag::AlignTop">
+                     <widget class="QWidget" name="widget_6" native="true">
+                      <property name="styleSheet">
+                       <string notr="true">background:transparent</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="verticalLayout_6">
+                       <property name="spacing">
+                        <number>15</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>30</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>30</number>
+                       </property>
+                       <item>
+                        <widget class="QWidget" name="widget_10" native="true">
+                         <layout class="QVBoxLayout" name="verticalLayout_11">
+                          <property name="spacing">
+                           <number>0</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_2">
+                            <property name="styleSheet">
+                             <string notr="true">font: 700 24pt &quot;Inter 28pt 28pt SemiBold&quot;;</string>
+                            </property>
+                            <property name="text">
+                             <string>Face Recognition</string>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QLabel" name="label_3">
+                            <property name="styleSheet">
+                             <string notr="true">font: 500 16pt &quot;Inter 24pt 20pt Medium&quot;;</string>
+                            </property>
+                            <property name="text">
+                             <string>Find Or Identify Guests Instantly</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item alignment="Qt::AlignmentFlag::AlignTop">
+                        <widget class="QLabel" name="label_9">
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>2</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>70</width>
+                           <height>2</height>
+                          </size>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">border-bottom : 3px solid #5017ea;
+max-width : 70px;</string>
+                         </property>
+                         <property name="text">
+                          <string/>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="label_4">
+                         <property name="maximumSize">
+                          <size>
+                           <width>400</width>
+                           <height>16777215</height>
+                          </size>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">
+font: 12pt &quot;Inter 18pt&quot;;
+color : #9c98d5;
+font-weight:400;</string>
+                         </property>
+                         <property name="text">
+                          <string>Choose an option below the search for a client using theire or start the camera for live detection</string>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>true</bool>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                     <widget class="QWidget" name="widget_3" native="true">
+                      <property name="styleSheet">
+                       <string notr="true">background:transparent</string>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_3">
+                       <property name="spacing">
+                        <number>40</number>
+                       </property>
+                       <item>
+                        <widget class="QFrame" name="searchByPhotoCard">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>280</width>
+                           <height>150</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>280</width>
+                           <height>200</height>
+                          </size>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">#searchByPhotoCard {
+background: qlineargradient(
+    x1: 0, y1: 0,
+    x2: 1, y2: 1,
+    stop: 0 rgba(39, 2, 188, 215),
+    stop: 0.35 rgba(21, 19, 79, 215),
+    stop: 0.7 rgba(16, 16, 57, 215),
+    stop: 1 rgba(8, 11, 45, 215)
+);
+	border: 1px solid rgba(117, 65, 255, 220);
+    border-radius: 22px;
+	padding : 15px 20px 10px;
+}
+
+#searchByPhotoCard:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 rgba(57, 12, 235, 235),
+        stop:0.35 rgba(34, 30, 120, 235),
+        stop:0.7 rgba(26, 26, 90, 235),
+        stop:1 rgba(14, 18, 70, 235));
+    border: 1px solid #a47dff;
+}</string>
+                         </property>
+                         <property name="frameShape">
+                          <enum>QFrame::Shape::StyledPanel</enum>
+                         </property>
+                         <property name="frameShadow">
+                          <enum>QFrame::Shadow::Raised</enum>
+                         </property>
+                         <layout class="QVBoxLayout" name="verticalLayout_5">
+                          <property name="spacing">
+                           <number>0</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop">
+                           <widget class="QWidget" name="widget_5" native="true">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>250</width>
+                              <height>60</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>16777215</width>
+                              <height>100</height>
+                             </size>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">background-color : transparent;</string>
+                            </property>
+                            <layout class="QHBoxLayout" name="horizontalLayout_4">
+                             <property name="spacing">
+                              <number>10</number>
+                             </property>
+                             <property name="leftMargin">
+                              <number>0</number>
+                             </property>
+                             <property name="topMargin">
+                              <number>0</number>
+                             </property>
+                             <property name="rightMargin">
+                              <number>0</number>
+                             </property>
+                             <property name="bottomMargin">
+                              <number>0</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_5">
+                               <property name="minimumSize">
+                                <size>
+                                 <width>50</width>
+                                 <height>50</height>
+                                </size>
+                               </property>
+                               <property name="maximumSize">
+                                <size>
+                                 <width>50</width>
+                                 <height>50</height>
+                                </size>
+                               </property>
+                               <property name="styleSheet">
+                                <string notr="true">#label_5{
+    padding: 10px 10px 10px 9px;
+
+    background: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 1, y2: 1,
+        stop: 0 #7628FF,
+        stop: 0.45 #4920ED,
+        stop: 1 #2110B9
+    );
+    border-radius: 10px;
+}</string>
+                               </property>
+                               <property name="text">
+                                <string/>
+                               </property>
+                               <property name="pixmap">
+                                <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/Image_icon.png</pixmap>
+                               </property>
+                               <property name="scaledContents">
+                                <bool>true</bool>
+                               </property>
+                              </widget>
+                             </item>
+                             <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignVCenter">
+                              <widget class="QWidget" name="widget_7" native="true">
+                               <layout class="QVBoxLayout" name="verticalLayout_9">
+                                <property name="spacing">
+                                 <number>5</number>
+                                </property>
+                                <property name="leftMargin">
+                                 <number>0</number>
+                                </property>
+                                <property name="topMargin">
+                                 <number>0</number>
+                                </property>
+                                <property name="rightMargin">
+                                 <number>30</number>
+                                </property>
+                                <property name="bottomMargin">
+                                 <number>0</number>
+                                </property>
+                                <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+                                 <widget class="QLabel" name="label_8">
+                                  <property name="styleSheet">
+                                   <string notr="true">font: 600 12pt &quot;Inter 18pt 18pt SemiBold&quot;;
+border : none;</string>
+                                  </property>
+                                  <property name="text">
+                                   <string>Search by Photo</string>
+                                  </property>
+                                 </widget>
+                                </item>
+                                <item>
+                                 <widget class="QLabel" name="description_search_by_file">
+                                  <property name="sizePolicy">
+                                   <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                                    <horstretch>0</horstretch>
+                                    <verstretch>0</verstretch>
+                                   </sizepolicy>
+                                  </property>
+                                  <property name="minimumSize">
+                                   <size>
+                                    <width>150</width>
+                                    <height>30</height>
+                                   </size>
+                                  </property>
+                                  <property name="maximumSize">
+                                   <size>
+                                    <width>180</width>
+                                    <height>30</height>
+                                   </size>
+                                  </property>
+                                  <property name="toolTipDuration">
+                                   <number>-1</number>
+                                  </property>
+                                  <property name="styleSheet">
+                                   <string notr="true">#description_search_by_file{
+font: 9pt &quot;Inter 24pt&quot;;
+color : #9c98d5;
+border : none;
+padding : 0;
+}</string>
+                                  </property>
+                                  <property name="text">
+                                   <string>Upload a guest photo from your device</string>
+                                  </property>
+                                  <property name="wordWrap">
+                                   <bool>true</bool>
+                                  </property>
+                                 </widget>
+                                </item>
+                               </layout>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                          <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignVCenter">
+                           <widget class="QPushButton" name="pushButton">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>230</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>250</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="cursor">
+                             <cursorShape>PointingHandCursor</cursorShape>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">background: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 1, y2: 1,
+        stop: 0 #7628FF,
+        stop: 0.45 #4920ED,
+        stop: 1 #2110B9
+    );
+    border-radius: 10px;
+	border: 1px solid #663BFF;
+	cursor : pointer;
+</string>
+                            </property>
+                            <property name="text">
+                             <string>  Choose Photo</string>
+                            </property>
+                            <property name="icon">
+                             <iconset resource="MainWindow_Resources.qrc">
+                              <normaloff>:/Images/Images/upload_icon.png</normaloff>:/Images/Images/upload_icon.png</iconset>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QFrame" name="openCameraCard">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>280</width>
+                           <height>150</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>280</width>
+                           <height>200</height>
+                          </size>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">#openCameraCard {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+    stop:0 rgba(13, 43, 104, 215),
+    stop:0.15 rgba(11, 31, 80, 215),
+    stop:0.5 rgba(10, 16, 57, 215),
+    stop:0.75 rgba(16, 22, 70, 215),
+    stop:1 rgba(29, 49, 122, 215));
+	border: 1px solid rgba(47, 111, 196, 220);
+    border-radius: 22px;
+	padding : 15px 20px 10px;
+	transition : 0.5s;
+}
+
+#openCameraCard:hover{
+		background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(20, 62, 145, 235),
+        stop:0.15 rgba(16, 46, 115, 235),
+        stop:0.5 rgba(15, 26, 85, 235),
+        stop:0.75 rgba(24, 34, 102, 235),
+        stop:1 rgba(42, 71, 170, 235));
+    	border: 1px solid #5aa9ff;
+}</string>
+                         </property>
+                         <property name="frameShape">
+                          <enum>QFrame::Shape::StyledPanel</enum>
+                         </property>
+                         <property name="frameShadow">
+                          <enum>QFrame::Shadow::Raised</enum>
+                         </property>
+                         <layout class="QVBoxLayout" name="verticalLayout_7">
+                          <property name="spacing">
+                           <number>0</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop">
+                           <widget class="QWidget" name="widget_8" native="true">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>250</width>
+                              <height>60</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>16777215</width>
+                              <height>100</height>
+                             </size>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">background-color : transparent;</string>
+                            </property>
+                            <layout class="QHBoxLayout" name="horizontalLayout_5">
+                             <property name="spacing">
+                              <number>10</number>
+                             </property>
+                             <property name="leftMargin">
+                              <number>0</number>
+                             </property>
+                             <property name="topMargin">
+                              <number>0</number>
+                             </property>
+                             <property name="rightMargin">
+                              <number>0</number>
+                             </property>
+                             <property name="bottomMargin">
+                              <number>0</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_6">
+                               <property name="minimumSize">
+                                <size>
+                                 <width>50</width>
+                                 <height>50</height>
+                                </size>
+                               </property>
+                               <property name="maximumSize">
+                                <size>
+                                 <width>50</width>
+                                 <height>50</height>
+                                </size>
+                               </property>
+                               <property name="styleSheet">
+                                <string notr="true">#label_6{
+    padding: 10px 10px 10px 9px;
+
+       background: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 1, y2: 1,
+        stop: 0 #087CCB,
+        stop: 0.4 #0865B8,
+        stop: 0.75 #084A9A,
+        stop: 1 #092C70
+    );
+    border-radius: 10px;
+}</string>
+                               </property>
+                               <property name="text">
+                                <string/>
+                               </property>
+                               <property name="pixmap">
+                                <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/camera_icon.png</pixmap>
+                               </property>
+                               <property name="scaledContents">
+                                <bool>true</bool>
+                               </property>
+                              </widget>
+                             </item>
+                             <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignVCenter">
+                              <widget class="QWidget" name="widget_9" native="true">
+                               <layout class="QVBoxLayout" name="verticalLayout_10">
+                                <property name="spacing">
+                                 <number>5</number>
+                                </property>
+                                <property name="leftMargin">
+                                 <number>0</number>
+                                </property>
+                                <property name="topMargin">
+                                 <number>0</number>
+                                </property>
+                                <property name="rightMargin">
+                                 <number>30</number>
+                                </property>
+                                <property name="bottomMargin">
+                                 <number>0</number>
+                                </property>
+                                <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+                                 <widget class="QLabel" name="label_10">
+                                  <property name="styleSheet">
+                                   <string notr="true">font: 600 12pt &quot;Inter 18pt 18pt SemiBold&quot;;
+border : none;</string>
+                                  </property>
+                                  <property name="text">
+                                   <string>Open Camera</string>
+                                  </property>
+                                 </widget>
+                                </item>
+                                <item>
+                                 <widget class="QLabel" name="description_search_by_live_camera">
+                                  <property name="sizePolicy">
+                                   <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                                    <horstretch>0</horstretch>
+                                    <verstretch>0</verstretch>
+                                   </sizepolicy>
+                                  </property>
+                                  <property name="minimumSize">
+                                   <size>
+                                    <width>150</width>
+                                    <height>30</height>
+                                   </size>
+                                  </property>
+                                  <property name="maximumSize">
+                                   <size>
+                                    <width>180</width>
+                                    <height>30</height>
+                                   </size>
+                                  </property>
+                                  <property name="toolTipDuration">
+                                   <number>-1</number>
+                                  </property>
+                                  <property name="styleSheet">
+                                   <string notr="true">#description_search_by_live_camera{
+font: 9pt &quot;Inter 24pt&quot;;
+color : #B0B0BE;
+border : none;
+padding : 0;
+}</string>
+                                  </property>
+                                  <property name="text">
+                                   <string>Start live camera for face detection</string>
+                                  </property>
+                                  <property name="wordWrap">
+                                   <bool>true</bool>
+                                  </property>
+                                 </widget>
+                                </item>
+                               </layout>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                          <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignVCenter">
+                           <widget class="QPushButton" name="pushButton_2">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>230</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>250</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="cursor">
+                             <cursorShape>PointingHandCursor</cursorShape>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1346ba, stop:0.35 #0f40aa,
+        stop:0.7 #1450bc, stop:1 #126bde);
+    color: white;
+    border: 1px solid #3d8be8;
+    border-radius: 10px;
+	cursor : pointer;
+
+</string>
+                            </property>
+                            <property name="text">
+                             <string>  Open Camera</string>
+                            </property>
+                            <property name="icon">
+                             <iconset resource="MainWindow_Resources.qrc">
+                              <normaloff>:/Images/Images/camera_icon.png</normaloff>:/Images/Images/camera_icon.png</iconset>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QWidget" name="liste_cards" native="true">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>250</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>5000</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true"/>
+                </property>
+                <layout class="QHBoxLayout" name="horizontalLayout_2">
+                 <property name="spacing">
+                  <number>15</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>5</number>
+                 </property>
+                 <item alignment="Qt::AlignmentFlag::AlignTop">
+                  <widget class="QFrame" name="recentCard">
+                   <property name="minimumSize">
+                    <size>
+                     <width>400</width>
+                     <height>200</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>400</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QFrame#recentCard {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0   rgba(24, 20, 106, 153),
+        stop:0.5 rgba(14, 15, 53, 153),
+        stop:1   rgba(29, 23, 89, 153)
+    );
+    border: 1px solid rgba(90, 77, 220, 90);
+    border-radius: 20px;
+padding : 10px;
+}
+
+QFrame#recentCard * {
+	background-color:transparent;
+}</string>
+                   </property>
+                   <property name="frameShape">
+                    <enum>QFrame::Shape::StyledPanel</enum>
+                   </property>
+                   <property name="frameShadow">
+                    <enum>QFrame::Shadow::Raised</enum>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_8">
+                    <property name="spacing">
+                     <number>0</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <item alignment="Qt::AlignmentFlag::AlignTop">
+                     <widget class="QWidget" name="header_recentActivity" native="true">
+                      <property name="styleSheet">
+                       <string notr="true"/>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_7">
+                       <property name="spacing">
+                        <number>0</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>5</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>0</number>
+                       </property>
+                       <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+                        <widget class="QWidget" name="widget_2" native="true">
+                         <layout class="QHBoxLayout" name="horizontalLayout_6">
+                          <property name="spacing">
+                           <number>10</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label">
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/activity_icon.png</pixmap>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QLabel" name="label_7">
+                            <property name="styleSheet">
+                             <string notr="true">font-size : 16px</string>
+                            </property>
+                            <property name="text">
+                             <string>Recent Activity</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+                        <widget class="QPushButton" name="pushButton_3">
+                         <property name="cursor">
+                          <cursorShape>PointingHandCursor</cursorShape>
+                         </property>
+                         <property name="layoutDirection">
+                          <enum>Qt::LayoutDirection::RightToLeft</enum>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">border : none;
+color : #8b7cf6;
+font-size : 12px</string>
+                         </property>
+                         <property name="text">
+                          <string>View All  </string>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="MainWindow_Resources.qrc">
+                           <normaloff>:/Images/Images/rightArrow_icon.png</normaloff>:/Images/Images/rightArrow_icon.png</iconset>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QWidget" name="content" native="true">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true"/>
+                      </property>
+                      <layout class="QVBoxLayout" name="verticalLayout_15">
+                       <property name="spacing">
+                        <number>2</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>4</number>
+                       </property>
+                       <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                        <widget class="QWidget" name="activity1" native="true">
+                         <property name="styleSheet">
+                          <string notr="true">#activity1{
+	border:none;
+	border-top : 1px solid rgba(58, 52, 103,100);
+}
+
+#activity1:hover {
+	background-color: qlineargradient(
+       	 	x1:0, y1:0, x2:1, y2:1,
+       		 stop:0   rgba(38, 30, 140, 185),
+        	 stop:0.5 rgba(22, 22, 75, 185),
+       		 stop:1   rgba(42, 33, 115, 185)
+    );
+}</string>
+                         </property>
+                         <layout class="QHBoxLayout" name="horizontalLayout_21">
+                          <property name="spacing">
+                           <number>18</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>9</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_48">
+                            <property name="minimumSize">
+                             <size>
+                              <width>40</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>40</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/checkmark_icon.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QLabel" name="label_49">
+                            <property name="minimumSize">
+                             <size>
+                              <width>65</width>
+                              <height>65</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>65</width>
+                              <height>65</height>
+                             </size>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/haider_photo.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                          <item alignment="Qt::AlignmentFlag::AlignTop">
+                           <widget class="QWidget" name="widget_24" native="true">
+                            <layout class="QVBoxLayout" name="verticalLayout_26">
+                             <property name="spacing">
+                              <number>4</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_50">
+                               <property name="styleSheet">
+                                <string notr="true">font: 500 11pt &quot;Inter 18pt 18pt Medium&quot;;</string>
+                               </property>
+                               <property name="text">
+                                <string>Haider Haj Ali</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_51">
+                               <property name="styleSheet">
+                                <string notr="true">font: 9pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>Check In • 14:37</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_52">
+                               <property name="styleSheet">
+                                <string notr="true">font: 9pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>Room 18</string>
+                               </property>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                        <widget class="QWidget" name="activity2" native="true">
+                         <property name="cursor">
+                          <cursorShape>ForbiddenCursor</cursorShape>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">#activity2{
+	border-top : 1px solid rgba(58, 52, 103,100);
+}
+
+#activity2:hover{
+	background-color : rgba(247, 86, 94, 20)
+}</string>
+                         </property>
+                         <layout class="QHBoxLayout" name="horizontalLayout_11">
+                          <property name="spacing">
+                           <number>18</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>9</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_16">
+                            <property name="minimumSize">
+                             <size>
+                              <width>40</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>40</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/warning_icon.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QLabel" name="label_18">
+                            <property name="minimumSize">
+                             <size>
+                              <width>65</width>
+                              <height>65</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>65</width>
+                              <height>65</height>
+                             </size>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/maskedMan_photo.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                          <item alignment="Qt::AlignmentFlag::AlignTop">
+                           <widget class="QWidget" name="widget_14" native="true">
+                            <layout class="QVBoxLayout" name="verticalLayout_25">
+                             <property name="spacing">
+                              <number>4</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_19">
+                               <property name="styleSheet">
+                                <string notr="true">font: 500 11pt &quot;Inter 18pt 18pt Medium&quot;;
+color : #f7565e</string>
+                               </property>
+                               <property name="text">
+                                <string>Alert : Suspicious Persone</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_46">
+                               <property name="styleSheet">
+                                <string notr="true">font: 9pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>13:50 • Blacklisted</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_47">
+                               <property name="styleSheet">
+                                <string notr="true">font: 9pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>(Attempted Access)</string>
+                               </property>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item alignment="Qt::AlignmentFlag::AlignTop">
+                  <widget class="QFrame" name="quickStatsCard">
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>400</width>
+                     <height>200</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>1000</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QFrame#quickStatsCard {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0   rgba(24, 20, 106, 153),
+        stop:0.5 rgba(14, 15, 53, 153),
+        stop:1   rgba(29, 23, 89, 153)
+    );
+    border: 1px solid rgba(90, 77, 220, 90);
+    border-radius: 20px;
+	padding : 5px;
+}
+
+QFrame#quickStatsCard * {
+	background-color:transparent;
+}</string>
+                   </property>
+                   <property name="frameShape">
+                    <enum>QFrame::Shape::StyledPanel</enum>
+                   </property>
+                   <property name="frameShadow">
+                    <enum>QFrame::Shadow::Raised</enum>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_12">
+                    <property name="spacing">
+                     <number>0</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <item alignment="Qt::AlignmentFlag::AlignTop">
+                     <widget class="QWidget" name="header_recentActivity_2" native="true">
+                      <property name="styleSheet">
+                       <string notr="true">#header_recentActivity{
+border:none;
+border-bottom : 1px solid rgb(58, 52, 103);
+}</string>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_8">
+                       <property name="spacing">
+                        <number>0</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>5</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>7</number>
+                       </property>
+                       <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+                        <widget class="QWidget" name="widget_11" native="true">
+                         <layout class="QHBoxLayout" name="horizontalLayout_9">
+                          <property name="spacing">
+                           <number>15</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>9</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_11">
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/stat_icon.png</pixmap>
+                            </property>
+                           </widget>
+                          </item>
+                          <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                           <widget class="QLabel" name="label_12">
+                            <property name="styleSheet">
+                             <string notr="true">font-size : 16px</string>
+                            </property>
+                            <property name="text">
+                             <string>Quick Stats</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QWidget" name="content_2" native="true">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true"/>
+                      </property>
+                      <layout class="QGridLayout" name="gridLayout">
+                       <property name="spacing">
+                        <number>10</number>
+                       </property>
+                       <item row="0" column="0">
+                        <widget class="QWidget" name="statStaysCard" native="true">
+                         <property name="styleSheet">
+                          <string notr="true">#statStaysCard {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0   rgba(33, 20, 111, 178),
+        stop:0.5 rgba(28, 20, 89, 178),
+        stop:1   rgba(22, 19, 75, 178)
+    );
+    border: 1px solid rgba(90, 77, 220, 90);
+    border-radius: 18px;
+}</string>
+                         </property>
+                         <layout class="QHBoxLayout" name="horizontalLayout_16">
+                          <property name="spacing">
+                           <number>5</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>10</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>10</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_31">
+                            <property name="minimumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">padding : 10px;
+background-color : rgba(134, 71, 253, 20);
+border : 1px solid rgba(134, 71, 253, 20);
+border-radius : 20px</string>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/bed_icon.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                            <property name="alignment">
+                             <set>Qt::AlignmentFlag::AlignCenter</set>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QWidget" name="widget_19" native="true">
+                            <property name="styleSheet">
+                             <string notr="true"/>
+                            </property>
+                            <layout class="QVBoxLayout" name="verticalLayout_20">
+                             <property name="spacing">
+                              <number>3</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_32">
+                               <property name="styleSheet">
+                                <string notr="true">font: 600 16pt &quot;Inter 24pt&quot;;</string>
+                               </property>
+                               <property name="text">
+                                <string>126</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_33">
+                               <property name="styleSheet">
+                                <string notr="true">font: 8pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>Total Stays</string>
+                               </property>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="pushButton_9">
+                            <property name="styleSheet">
+                             <string notr="true">color : #35d7ad;
+background-color : rgba(53, 215, 173, 20);
+border : 1px solid rgba(53, 215, 173, 20);
+border-radius : 5px;
+padding : 1px 2px;
+font-size : 9px;
+font-weight : 500;</string>
+                            </property>
+                            <property name="text">
+                             <string>12%</string>
+                            </property>
+                            <property name="icon">
+                             <iconset resource="MainWindow_Resources.qrc">
+                              <normaloff>:/Images/Images/topArrow_icon.png</normaloff>:/Images/Images/topArrow_icon.png</iconset>
+                            </property>
+                            <property name="iconSize">
+                             <size>
+                              <width>9</width>
+                              <height>9</height>
+                             </size>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item row="0" column="1">
+                        <widget class="QWidget" name="statTotalGuestsCard" native="true">
+                         <property name="styleSheet">
+                          <string notr="true">#statTotalGuestsCard {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0   rgba(33, 20, 111, 178),
+        stop:0.5 rgba(28, 20, 89, 178),
+        stop:1   rgba(22, 19, 75, 178)
+    );
+    border: 1px solid rgba(90, 77, 220, 90);
+    border-radius: 18px;
+}</string>
+                         </property>
+                         <layout class="QHBoxLayout" name="horizontalLayout_15">
+                          <property name="spacing">
+                           <number>0</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>10</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>10</number>
+                          </property>
+                          <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignVCenter">
+                           <widget class="QLabel" name="label_28">
+                            <property name="minimumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">padding : 10px;
+background-color : rgba(107, 180, 254, 20);
+border : 1px solid rgba(107, 180, 254, 20);
+border-radius : 20px</string>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/users_icon.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                            <property name="alignment">
+                             <set>Qt::AlignmentFlag::AlignCenter</set>
+                            </property>
+                           </widget>
+                          </item>
+                          <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                           <widget class="QWidget" name="widget_18" native="true">
+                            <property name="styleSheet">
+                             <string notr="true"/>
+                            </property>
+                            <layout class="QVBoxLayout" name="verticalLayout_19">
+                             <property name="spacing">
+                              <number>3</number>
+                             </property>
+                             <property name="leftMargin">
+                              <number>13</number>
+                             </property>
+                             <property name="rightMargin">
+                              <number>5</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_29">
+                               <property name="styleSheet">
+                                <string notr="true">font: 600 16pt &quot;Inter 24pt&quot;;</string>
+                               </property>
+                               <property name="text">
+                                <string>349</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_30">
+                               <property name="styleSheet">
+                                <string notr="true">font: 8pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>Total Guests</string>
+                               </property>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                          <item alignment="Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignVCenter">
+                           <widget class="QPushButton" name="pushButton_8">
+                            <property name="styleSheet">
+                             <string notr="true">color : #35d7ad;
+background-color : rgba(53, 215, 173, 20);
+border : 1px solid rgba(53, 215, 173, 20);
+border-radius : 5px;
+padding : 1px 2px;
+font-size : 9px;
+font-weight : 500;</string>
+                            </property>
+                            <property name="text">
+                             <string>8%</string>
+                            </property>
+                            <property name="icon">
+                             <iconset resource="MainWindow_Resources.qrc">
+                              <normaloff>:/Images/Images/topArrow_icon.png</normaloff>:/Images/Images/topArrow_icon.png</iconset>
+                            </property>
+                            <property name="iconSize">
+                             <size>
+                              <width>9</width>
+                              <height>9</height>
+                             </size>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item row="1" column="0">
+                        <widget class="QWidget" name="statOccupancyRateCard" native="true">
+                         <property name="styleSheet">
+                          <string notr="true">#statOccupancyRateCard {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0   rgba(33, 20, 111, 178),
+        stop:0.5 rgba(28, 20, 89, 178),
+        stop:1   rgba(22, 19, 75, 178)
+    );
+    border: 1px solid rgba(90, 77, 220, 90);
+    border-radius: 18px;
+}</string>
+                         </property>
+                         <layout class="QHBoxLayout" name="horizontalLayout_19">
+                          <property name="spacing">
+                           <number>5</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>10</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>10</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_40">
+                            <property name="minimumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">padding : 10px;
+background-color :rgba(73, 104, 244, 20);
+border : 1px solid rgba(73, 104, 244, 20);
+border-radius : 20px</string>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/chart_icon.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                            <property name="alignment">
+                             <set>Qt::AlignmentFlag::AlignCenter</set>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QWidget" name="widget_22" native="true">
+                            <property name="styleSheet">
+                             <string notr="true"/>
+                            </property>
+                            <layout class="QVBoxLayout" name="verticalLayout_23">
+                             <property name="spacing">
+                              <number>3</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_41">
+                               <property name="styleSheet">
+                                <string notr="true">font: 600 16pt &quot;Inter 24pt&quot;;</string>
+                               </property>
+                               <property name="text">
+                                <string>84%</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_42">
+                               <property name="styleSheet">
+                                <string notr="true">font: 8pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>Occupancy Rate</string>
+                               </property>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item row="1" column="1">
+                        <widget class="QWidget" name="statCustomerRateCard" native="true">
+                         <property name="styleSheet">
+                          <string notr="true">#statCustomerRateCard {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0   rgba(33, 20, 111, 178),
+        stop:0.5 rgba(28, 20, 89, 178),
+        stop:1   rgba(22, 19, 75, 178)
+    );
+    border: 1px solid rgba(90, 77, 220, 90);
+    border-radius: 18px;
+}</string>
+                         </property>
+                         <layout class="QHBoxLayout" name="horizontalLayout_20">
+                          <property name="spacing">
+                           <number>5</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>10</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>15</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>10</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_43">
+                            <property name="minimumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>45</width>
+                              <height>45</height>
+                             </size>
+                            </property>
+                            <property name="styleSheet">
+                             <string notr="true">padding : 10px;
+background-color : rgba(254, 193, 58, 20);
+border : 1px solid rgba(254, 193, 58, 20);
+border-radius : 20px</string>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/star_icon.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                            <property name="alignment">
+                             <set>Qt::AlignmentFlag::AlignCenter</set>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QWidget" name="widget_23" native="true">
+                            <property name="styleSheet">
+                             <string notr="true"/>
+                            </property>
+                            <layout class="QVBoxLayout" name="verticalLayout_24">
+                             <property name="spacing">
+                              <number>3</number>
+                             </property>
+                             <item>
+                              <widget class="QLabel" name="label_44">
+                               <property name="styleSheet">
+                                <string notr="true">font: 600 16pt &quot;Inter 24pt&quot;;</string>
+                               </property>
+                               <property name="text">
+                                <string>4.8</string>
+                               </property>
+                              </widget>
+                             </item>
+                             <item>
+                              <widget class="QLabel" name="label_45">
+                               <property name="styleSheet">
+                                <string notr="true">font: 8pt &quot;Inter 24pt&quot;;
+color : #9c98d5;</string>
+                               </property>
+                               <property name="text">
+                                <string>Customer Rating</string>
+                               </property>
+                              </widget>
+                             </item>
+                            </layout>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item alignment="Qt::AlignmentFlag::AlignTop">
+                  <widget class="CustomBellFrameBackground" name="bellCard">
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>280</width>
+                     <height>250</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>400</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QFrame#bellCard {
+    border: 1px solid rgba(90, 77, 220, 90);
+    border-radius: 20px;
+padding : 10px;
+}
+
+QFrame#bellCard * {
+	background-color:transparent;
+}</string>
+                   </property>
+                   <property name="frameShape">
+                    <enum>QFrame::Shape::StyledPanel</enum>
+                   </property>
+                   <property name="frameShadow">
+                    <enum>QFrame::Shadow::Raised</enum>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_13">
+                    <item>
+                     <widget class="QWidget" name="widget_12" native="true">
+                      <property name="maximumSize">
+                       <size>
+                        <width>300</width>
+                        <height>16777215</height>
+                       </size>
+                      </property>
+                      <layout class="QVBoxLayout" name="verticalLayout_14">
+                       <item>
+                        <widget class="QWidget" name="widget_15" native="true">
+                         <layout class="QHBoxLayout" name="horizontalLayout_10">
+                          <property name="spacing">
+                           <number>10</number>
+                          </property>
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QLabel" name="label_14">
+                            <property name="minimumSize">
+                             <size>
+                              <width>40</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>40</width>
+                              <height>40</height>
+                             </size>
+                            </property>
+                            <property name="text">
+                             <string/>
+                            </property>
+                            <property name="pixmap">
+                             <pixmap resource="MainWindow_Resources.qrc">:/Images/Images/light_icon.png</pixmap>
+                            </property>
+                            <property name="scaledContents">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QLabel" name="label_15">
+                            <property name="styleSheet">
+                             <string notr="true">font: 600 14pt &quot;Inter 24pt&quot;;</string>
+                            </property>
+                            <property name="text">
+                             <string>Need Help ?</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item alignment="Qt::AlignmentFlag::AlignTop">
+                        <widget class="QLabel" name="label_13">
+                         <property name="styleSheet">
+                          <string notr="true">font: 10pt &quot;Inter 24pt&quot;;
+color : #B0B0BE;</string>
+                         </property>
+                         <property name="text">
+                          <string>Use the sidebar to manage the reservations, search clients or view reports</string>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>true</bool>
+                         </property>
+                        </widget>
+                       </item>
+                       <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
+                        <widget class="QPushButton" name="viewGuideBtn">
+                         <property name="cursor">
+                          <cursorShape>PointingHandCursor</cursorShape>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">QPushButton#viewGuideBtn {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0   rgba(59, 17, 180, 178),
+        stop:0.5 rgba(36, 11, 120, 178),
+        stop:1   rgba(39, 14, 144, 178)
+    );
+    border: 1px solid #663BFF;
+    border-radius: 22px;
+    min-height: 44px;
+    padding: 0px 28px;
+    color: #aa8bfc;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+QPushButton#viewGuideBtn:hover {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0   rgba(85, 35, 220, 210),
+        stop:0.5 rgba(60, 25, 170, 210),
+        stop:1   rgba(70, 30, 200, 210)
+    );
+    border: 1px solid #8F6BFF;
+    color: #ffffff;
+}</string>
+                         </property>
+                         <property name="text">
+                          <string>  View Guide</string>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="MainWindow_Resources.qrc">
+                           <normaloff>:/Images/Images/openBook_icon.png</normaloff>:/Images/Images/openBook_icon.png</iconset>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="reservationPage"/>
+         <widget class="QWidget" name="searchClientPage">
+          <layout class="QHBoxLayout" name="horizontalLayout_26">
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="GuestsPage"/>
+         <widget class="QWidget" name="checkInPage"/>
+         <widget class="QWidget" name="reportsPage"/>
+         <widget class="QWidget" name="settingsPage"/>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>CustomWidgetBackground</class>
+   <extends>QWidget</extends>
+   <header>UI.components.Custom_Widget_Background</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>CustomBellFrameBackground</class>
+   <extends>QFrame</extends>
+   <header>UI.components.Custom_Widget_Background</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>CustomSideBarWidgetBackground</class>
+   <extends>QWidget</extends>
+   <header>UI.components.Custom_Widget_Background</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="MainWindow_Resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

@@ -1,0 +1,9 @@
+<RCC>
+  <qresource prefix="Images">
+    <file>../../Images/email_icon.png</file>
+    <file>../../Images/report_icon.png</file>
+    <file>../../Images/report2_icon.png</file>
+    <file>../../Images/rightAngle_icon.png</file>
+    <file>../../Images/time_icon.png</file>
+  </qresource>
+</RCC>

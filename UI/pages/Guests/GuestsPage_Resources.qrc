@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="Images">
+    <file>../../Images/group2_icon.png</file>
+    <file>../../Images/hotel_bell_icon.png</file>
+    <file>../../Images/users3_icon.png</file>
+  </qresource>
+</RCC>

@@ -1,0 +1,10 @@
+<RCC>
+  <qresource prefix="Images">
+    <file>../../Images/booking2_icon.png</file>
+    <file>../../Images/calendar_icon.png</file>
+    <file>../../Images/face_scanner_icon.png</file>
+    <file>../../Images/group_icon.png</file>
+    <file>../../Images/hotel_bell_icon.png</file>
+    <file>../../Images/international_passport_icon.png</file>
+  </qresource>
+</RCC>
