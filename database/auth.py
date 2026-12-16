@@ -18,11 +18,14 @@ def login_employee(email, password):
     return response.user
 
 
+
 def logout_employee():
 
     supabase.auth.sign_out()
 
     print("Employee logged out!")
+
+
 
 def get_session():
     session = supabase.auth.get_session()
@@ -32,3 +35,6 @@ def get_session():
         print("Access token:", session.access_token[:20], "...")
     else:
         print("Not authenticated!")
+
+#login_employee("hayderhajali53@gmail.com","Admin Admin")
+#get_session()

@@ -12,5 +12,3 @@ if not URL or not KEY:
 
 supabase = create_client(URL, KEY)
 
-#response = supabase.table("persons").select("*").execute()
-#print(response.data)

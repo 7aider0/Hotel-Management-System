@@ -6,6 +6,7 @@ from Recognition.face_index import FaceIndex
 from database.tables.Persons import load_persons
 from database.auth import login_employee
 
+
 user = login_employee(
     "hayderhajali53@gmail.com",
     "Admin Admin"
@@ -33,21 +34,15 @@ while True:
     if frame_count % 6 == 0:
 
         # Resize for faster detection
-        small_frame = cv2.resize(
-            frame, (0, 0), fx=0.25, fy=0.25
-        )
+        small_frame = cv2.resize(frame, (0, 0), fx=0.25, fy=0.25)
 
-        rgb_frame = cv2.cvtColor(
-            small_frame, cv2.COLOR_BGR2RGB
-        )
+        rgb_frame = cv2.cvtColor(small_frame, cv2.COLOR_BGR2RGB)
 
-        locations = face_recognition.face_locations(
-            rgb_frame, model="hog"
-        )
+        locations = face_recognition.face_locations(rgb_frame, model="hog")
 
-        encodings = face_recognition.face_encodings(
-            rgb_frame, locations
-        )
+        encodings = face_recognition.face_encodings(rgb_frame, locations)
+
+
         results = []
 
         # Recognize every detected face
@@ -74,6 +69,8 @@ while True:
         cv2.rectangle(frame,(left, top),(right, bottom),color,2)
 
         cv2.putText(frame,label,(left, top - 10),cv2.FONT_HERSHEY_SIMPLEX,0.7,color,2)
+
+
 
     cv2.imshow("Hotel Face Recognition", frame)
 

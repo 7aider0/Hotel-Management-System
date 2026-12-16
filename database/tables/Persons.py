@@ -6,10 +6,8 @@ from uuid import uuid4
 TABLE = "persons"
 
 def load_persons():
-    response = supabase.table("persons").select(
-        "id, full_name, category, status, embedding"
-    ).execute()
 
+    response = supabase.table("persons").select("id, full_name, category, status, embedding").execute()
     return response.data
 
 
@@ -59,5 +57,4 @@ def update_person_status(person_id, new_status):
 def delete_person(person_id):
 
     response = supabase.table(TABLE).delete().eq("id", person_id).execute()
-
     return response.data
