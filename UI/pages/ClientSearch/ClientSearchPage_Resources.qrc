@@ -1,5 +1,6 @@
 <RCC>
   <qresource prefix="Images">
+    <file>../../Images/upload2_icon.png</file>
     <file>../../Images/activity_icon.png</file>
     <file>../../Images/addFile_icon.png</file>
     <file>../../Images/bed_icon.png</file>

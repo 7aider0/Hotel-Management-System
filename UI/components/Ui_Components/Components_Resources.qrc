@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="images">
+    <file>../../Images/check2_icon.png</file>
+    <file>../../Images/target_icon.png</file>
+  </qresource>
+</RCC>

@@ -1,5 +1,7 @@
 
 from pathlib import Path
+from tkinter import image_names
+import cv2
 
 from PySide6.QtWidgets import (
     QWidget,
@@ -14,7 +16,8 @@ from PySide6.QtGui import (
     QPainterPath,
     QColor,
     QTransform,
-    QPainter
+    QPainter,
+    QImage
 )
 
 from PySide6.QtCore import (
@@ -23,11 +26,30 @@ from PySide6.QtCore import (
     QEvent,
     QVariantAnimation,
     QEasingCurve,
-    QRectF
+    QRectF, Signal
 )
 
 # Centralized project paths
 from config.paths import IMAGES_DIR
+
+from pathlib import Path
+import numpy as np
+from PySide6.QtGui import QImage, QPixmap
+
+def to_pixmap(source):
+    """Accepts a file name or path, a NumPy image, a QImage or a QPixmap."""
+    if isinstance(source, QPixmap):
+        return source
+    if isinstance(source, QImage):
+        return QPixmap.fromImage(source)
+    if isinstance(source, np.ndarray):
+        rgb = np.ascontiguousarray(source)   # needed for cropped faces
+        h, w = rgb.shape[:2]
+        image = QImage(rgb.data, w, h, 3 * w, QImage.Format_RGB888)
+        return QPixmap.fromImage(image.copy())
+    if isinstance(source, (str, Path)):
+        return QPixmap(str(IMAGES_DIR / source))   # full paths work too
+    raise TypeError(f"Unsupported image type: {type(source)}")
 
 
 # =====================================================
@@ -37,21 +59,44 @@ from config.paths import IMAGES_DIR
 class BackgroundPainter:
 
     def setup_background(
-        self,
-        filename,
-        borderRadius,
-        borderWidth,
-        borderColor=None
+            self,
+            filename,
+            borderRadius,
+            borderWidth,
+            borderColor=None,
+            isFilePathAbsolute=False,
+            isOpenCVImage=False
     ):
 
-        image_path = IMAGES_DIR / filename
+        if isOpenCVImage:
 
-        self.background = QPixmap(str(image_path))
+            # Convert OpenCV BGR image to RGB
+            rgb_image = cv2.cvtColor(filename, cv2.COLOR_BGR2RGB)
+
+            height, width, channels = rgb_image.shape
+
+            # Convert NumPy array to QImage
+            q_image = QImage(
+                rgb_image.data,
+                width,
+                height,
+                channels * width,
+                QImage.Format.Format_RGB888
+            )
+
+            self.background = QPixmap.fromImage(q_image.copy())
+            print(self.background)
+        else:
+
+            if isFilePathAbsolute:
+                image_path = filename
+            else:
+                image_path = IMAGES_DIR / filename
+
+            self.background = QPixmap(str(image_path))
 
         if self.background.isNull():
-            raise FileNotFoundError(
-                f"Background image not found: {image_path}"
-            )
+            raise FileNotFoundError("Could not load background image")
 
         self.border_radius = borderRadius
         self.border_width = borderWidth
@@ -60,6 +105,9 @@ class BackgroundPainter:
             self.border_color = QColor(borderColor)
         else:
             self.border_color = QColor("#643cbc")
+
+        self.update()
+
 
     def paintEvent(self, event):
 
@@ -300,24 +348,11 @@ class FlipEffect(QGraphicsEffect):
 # AVATAR MANAGER
 # =====================================================
 
-def set_avatar(
-    label,
-    filename,
-    size=208,
-    isRadius=True,
-    radius=None
-):
-
-    # Load image from centralized Images directory
-    image_path = IMAGES_DIR / filename
-    print(image_path)
-    src = QPixmap(str(image_path))
+def set_avatar(label, source, size=208, isRadius=True, radius=None):
+    src = to_pixmap(source)
 
     if src.isNull():
-
-        raise FileNotFoundError(
-            f"Avatar image not found: {image_path}"
-        )
+        raise FileNotFoundError("Avatar image could not be loaded")
 
     src = src.scaled(
         size,
@@ -342,14 +377,7 @@ def set_avatar(
 
         shape = QPainterPath()
 
-        shape.addRoundedRect(
-            0,
-            0,
-            size,
-            size,
-            r,
-            r
-        )
+        shape.addRoundedRect(0,0,size,size,r,r)
 
         painter.setClipPath(shape)
 
@@ -386,29 +414,59 @@ def set_avatar(
 
 class Selector(QObject):
 
-    def __init__(self, items, parent=None):
+    selection_changed = Signal(object)
 
+    def __init__(self, items, parent=None):
         super().__init__(parent)
 
         self.items = items
+        self.selected_item = None
 
         for item in items:
+            item.setProperty("selected", False)
             item.installEventFilter(self)
+
+            for child in item.findChildren(QWidget):
+                child.installEventFilter(self)
 
     def eventFilter(self, obj, event):
 
         if event.type() == QEvent.Type.MouseButtonPress:
 
-            new_state = not obj.property("selected")
+            card = obj
 
-            for item in self.items:
+            while card is not None and card not in self.items:
+                card = card.parentWidget()
 
-                item.setProperty(
-                    "selected",
-                    new_state if item is obj else False
-                )
+            if card is not None:
 
-                item.style().unpolish(item)
-                item.style().polish(item)
+                if self.selected_item is card:
+                    self.selected_item = None
+                else:
+                    self.selected_item = card
+
+                for item in self.items:
+
+                    selected = item is self.selected_item
+
+                    item.setProperty("selected", selected)
+
+                    visible_card = item.findChild(
+                        QWidget, "faceDetectedCard"
+                    )
+
+                    if visible_card:
+                        visible_card.setProperty("selected", selected)
+                        visible_card.style().unpolish(visible_card)
+                        visible_card.style().polish(visible_card)
+                        visible_card.update()
+
+                # Notify the main page
+                self.selection_changed.emit(self.selected_item)
+
+                return True
 
         return False
+
+    def get_selected_item(self):
+        return self.selected_item

@@ -13,7 +13,7 @@ pyside6-uic --from-imports UI/pages/Reports/ReportsPage.ui -o UI/pages/Reports/R
 
 pyside6-uic --from-imports UI/pages/Settings/SettingsPage.ui -o UI/pages/Settings/SettingsPage_UI.py
 
-
+pyside6-uic --from-imports UI/components/Ui_Components/FaceDetectedCard.ui -o UI/components/Ui_Components/FaceDetectedCard_UI.py
 
 
 
@@ -31,8 +31,4 @@ pyside6-rcc UI/pages/Reports/ReportsPage_Resources.qrc -o UI/pages/Reports/Repor
 
 pyside6-rcc UI/pages/Settings/SettingsPage_Resources.qrc -o UI/pages/Settings/SettingsPage_Resources_rc.py
 
-
-- Commit and push your changes regularly.
-- Work on your assigned files or feature branches to avoid conflicts with other team members.
-
-**Happy coding!**
+pyside6-rcc UI/components/Ui_Components/Components_Resources.qrc -o UI/components/Ui_Components/Components_Resources_rc.py

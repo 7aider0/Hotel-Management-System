@@ -8,6 +8,8 @@ TABLE = "persons"
 def load_persons():
 
     response = supabase.table("persons").select("id, full_name, category, status, embedding").execute()
+    print("---------------------")
+    print(response.data)
     return response.data
 
 

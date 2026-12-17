@@ -1,4 +1,5 @@
-
+import cv2
+import face_recognition
 import numpy as np
 import json
 
@@ -7,6 +8,7 @@ class FaceIndex:
     def __init__(self):
         self.encodings = np.empty((0, 128), dtype=np.float32)
         self.people = []
+
 
     def load(self, persons):
         self.people = []
@@ -42,19 +44,16 @@ class FaceIndex:
         else:
             self.encodings = np.empty((0, 128), dtype=np.float32)
 
-    def recognize(self, encoding, tolerance=0.50):
+
+    def recognize(self, encoding, tolerance=0.60):
 
         if len(self.encodings) == 0:
             return None
 
         encoding = np.asarray(encoding, dtype=np.float32)
-
         # Compare with all cached embeddings locally
-        distances = np.linalg.norm(
-            self.encodings - encoding,
-            axis=1
-        )
-
+        distances = face_recognition.face_distance(self.encodings,encoding)
+        print(distances)
         best_index = np.argmin(distances)
         best_distance = float(distances[best_index])
 
@@ -65,6 +64,34 @@ class FaceIndex:
             }
 
         return None
+
+    def EncodingImage(self, imagePath):
+        image = cv2.imread(imagePath)
+        small_image = cv2.resize(image, (0, 0), fx=0.25, fy=0.25)
+        rgb_image = cv2.cvtColor(small_image, cv2.COLOR_BGR2RGB)
+        face_locations = face_recognition.face_locations(rgb_image, model="hog")
+        face_encodings = face_recognition.face_encodings(rgb_image, face_locations)
+
+        annotated = image.copy()  # rectangles go here, crops stay clean
+        faces = []
+
+        for top, right, bottom, left in face_locations:
+            top, right, bottom, left = top * 4, right * 4, bottom * 4, left * 4
+
+            padding_x = int((right - left) * 0.15)
+            padding_y = int((bottom - top) * 0.20)
+
+            left = max(0, left - padding_x)
+            right = min(image.shape[1], right + padding_x)
+            top = max(0, top - padding_y)
+            bottom = min(image.shape[0], bottom + padding_y)
+
+            crop = image[top:bottom, left:right]
+            faces.append(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
+
+            cv2.rectangle(annotated, (left, top), (right, bottom), (0, 255, 0), 2)
+
+        return [face_encodings, face_locations, annotated, faces]
 
     def add_person(self, person, encoding):
 
