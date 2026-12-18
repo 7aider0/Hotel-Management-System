@@ -56,6 +56,9 @@ class ClientSearchPage(QWidget) :
         self.ui.setupUi(self)
         self.selectedFace = {}
         self.facesDetected = []
+        self.cardWidgets = []
+        self.selector = None
+
         user = login_employee(
             "hayderhajali53@gmail.com",
             "Admin Admin"
@@ -70,8 +73,9 @@ class ClientSearchPage(QWidget) :
 
         self.face_index = FaceIndex()
         self.face_index.load(load_persons())
-        self.cardWidgets = []
-        self.selector = None
+
+        self.ui.register_2.clicked.connect(lambda:self.ui.stackedWidget.setCurrentWidget(self.ui.guestInfoEditPage))
+        print(self.ui.register_2.styleSheet())
         self.refresh_cards()
 
     def upload_image(self):
@@ -102,13 +106,15 @@ class ClientSearchPage(QWidget) :
                     guest = self.face_index.recognize(encoding)
 
                     self.facesDetected.append({
-                        "name": guest["full_name"] if guest else "Unknown",
-                        "status": "Recognized" if guest else "Unrecognized",
+                        "id":guest["id"] if guest else "#000000",
+                        "full_name": guest["full_name"] if guest else "Unknown",
+                        "email": guest["email"] if guest else "Unknown@gmail.com",
+                        "phone": guest["phone"] if guest else "+216 00 000 000",
+                        "passport": guest["passport"] if guest else "A00000000",
+                        "created_at": guest["created_at"] if guest else "00/00/0000",
+                        "statusRecognition": "Recognized" if guest else "Unrecognized",
                         "accuracy": f"{guest['distance']:.2f}" if guest else "-",
                         "image": face_image,
-                        "email": "",
-                        "phone": "",
-                        "passport": ""
                     })
 
                 if number == 0:  # show the first photo
@@ -127,12 +133,17 @@ class ClientSearchPage(QWidget) :
             print("No card selected")
             return
 
-        self.ui.guestInfoName.setText(selected_card.faceData["name"])
+        self.ui.guestInfoName.setText(selected_card.faceData["full_name"])
         self.ui.guestInfoEmail.setText(selected_card.faceData["email"])
         self.ui.guestInfoPhone.setText(selected_card.faceData["phone"])
         self.ui.guestInfoPassport.setText(selected_card.faceData["passport"])
         set_avatar(self.ui.avatrGuest, selected_card.faceData["image"], radius=50,size=86)
+        set_avatar(self.ui.avatrGuest_2, selected_card.faceData["image"], radius=50,size=86)
 
+        if(selected_card.faceData["statusRecognition"]== "Recognized"):
+            self.ui.stackedRecognitionResult.setCurrentWidget(self.ui.recognizedResultPage)
+        else :
+            self.ui.stackedRecognitionResult.setCurrentWidget(self.ui.unRecognizedResultPage)
     def refresh_cards(self):
         # remove the old cards
         for card in self.cardWidgets:
@@ -142,12 +153,21 @@ class ClientSearchPage(QWidget) :
 
         # create the new ones
         self.cardWidgets = []
-        for face in self.facesDetected:
+        for index,face in enumerate(self.facesDetected):
             card = FaceCard(face)
             self.cardWidgets.append(card)
             self.ui.detectedFaces_layout.addWidget(card)
 
+            if index == 0 :
+                self.update_selected_card(card)
+
+
         self.ui.facesNumber.setText(f"{len(self.facesDetected)} Face(s)")
+
+        if len(self.facesDetected) > 0 :
+            self.ui.stackedStatusBadge.setCurrentWidget(self.ui.detectedPage)
+        else :
+            self.ui.stackedStatusBadge.setCurrentWidget(self.ui.noDetectedPage)
 
         self.selector = Selector(self.cardWidgets)
         self.selector.selection_changed.connect(self.update_selected_card)

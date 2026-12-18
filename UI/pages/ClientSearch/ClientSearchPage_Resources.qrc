@@ -1,5 +1,13 @@
 <RCC>
   <qresource prefix="Images">
+    <file>../../Images/addUser_icon.png</file>
+    <file>../../Images/addUser2_icon.png</file>
+    <file>../../Images/photoCamera_icon.png</file>
+    <file>../../Images/photoCamera2_icon.png</file>
+    <file>../../Images/rightArrow_icon.png</file>
+    <file>../../Images/rightArrow2_icon.png</file>
+    <file>../../Images/GlowingUnrecognizedCircle_icon.png</file>
+    <file>../../Images/xCircle_icon.png</file>
     <file>../../Images/upload2_icon.png</file>
     <file>../../Images/activity_icon.png</file>
     <file>../../Images/addFile_icon.png</file>

@@ -21,10 +21,7 @@ class FaceIndex:
             if isinstance(embedding_data, str):
                 embedding_data = json.loads(embedding_data)
 
-            embedding = np.asarray(
-                embedding_data,
-                dtype=np.float32
-            )
+            embedding = np.asarray(embedding_data,dtype=np.float32)
 
             if embedding.shape != (128,):
                 print("Invalid embedding:", person["id"])
@@ -35,8 +32,12 @@ class FaceIndex:
             self.people.append({
                 "id": person["id"],
                 "full_name": person["full_name"],
+                "email": person["email"],
+                "phone": person["phone"],
+                "passport": person["passport"],
                 "category": person["category"],
-                "status": person["status"]
+                "status": person["status"],
+                "created_at": person["created_at"],
             })
 
         if encodings:
@@ -58,10 +59,7 @@ class FaceIndex:
         best_distance = float(distances[best_index])
 
         if best_distance < tolerance:
-            return {
-                **self.people[best_index],
-                "distance": best_distance
-            }
+            return {**self.people[best_index],"distance": best_distance}
 
         return None
 

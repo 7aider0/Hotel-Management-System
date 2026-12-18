@@ -1,5 +1,7 @@
 from PySide6.QtCore import QVariantAnimation, QEasingCurve
 from PySide6.QtWidgets import QPushButton
+from PySide6.QtWidgets import QWidget
+from PySide6.QtCore import Signal
 
 
 class HoverCollapsedButton(QPushButton):
@@ -34,3 +36,10 @@ class HoverCollapsedButton(QPushButton):
     def _on_finished(self):
         if self.width() == self.COLLAPSED:
             self.setText("")
+
+class ClickableWidget(QWidget):
+    clicked = Signal()
+
+    def mousePressEvent(self, event):
+        self.clicked.emit()
+        super().mousePressEvent(event)

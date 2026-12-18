@@ -16,10 +16,10 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel,
-    QPushButton, QScrollArea, QSizePolicy, QVBoxLayout,
-    QWidget)
+    QLineEdit, QPushButton, QScrollArea, QSizePolicy,
+    QStackedWidget, QVBoxLayout, QWidget)
 
-from UI.components.Custom_Buttons import HoverCollapsedButton
+from UI.components.Custom_Buttons import (ClickableWidget, HoverCollapsedButton)
 from UI.components.Custom_Widget_Background import (CustomCameraFrameBackground, CustomResultCameraDetectionBackground, CustomSecurityFrameBackground)
 from . import ClientSearchPage_Resources_rc
 
@@ -27,7 +27,7 @@ class Ui_Form(object):
     def setupUi(self, Form):
         if not Form.objectName():
             Form.setObjectName(u"Form")
-        Form.resize(1004, 688)
+        Form.resize(1243, 693)
         self.verticalLayout = QVBoxLayout(Form)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.widget = QWidget(Form)
@@ -37,6 +37,7 @@ class Ui_Form(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.widget.sizePolicy().hasHeightForWidth())
         self.widget.setSizePolicy(sizePolicy)
+        self.widget.setMinimumSize(QSize(1225, 0))
         self.horizontalLayout_40 = QHBoxLayout(self.widget)
         self.horizontalLayout_40.setSpacing(0)
         self.horizontalLayout_40.setObjectName(u"horizontalLayout_40")
@@ -45,15 +46,15 @@ class Ui_Form(object):
         self.block1.setObjectName(u"block1")
         self.verticalLayout_38 = QVBoxLayout(self.block1)
         self.verticalLayout_38.setObjectName(u"verticalLayout_38")
-        self.verticalLayout_38.setContentsMargins(-1, 0, -1, -1)
+        self.verticalLayout_38.setContentsMargins(-1, 0, 0, 0)
         self.searchClientCameraBox = QFrame(self.block1)
         self.searchClientCameraBox.setObjectName(u"searchClientCameraBox")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         sizePolicy1.setHorizontalStretch(0)
         sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.searchClientCameraBox.sizePolicy().hasHeightForWidth())
         self.searchClientCameraBox.setSizePolicy(sizePolicy1)
-        self.searchClientCameraBox.setMinimumSize(QSize(600, 440))
+        self.searchClientCameraBox.setMinimumSize(QSize(782, 486))
         self.searchClientCameraBox.setMaximumSize(QSize(999999, 16777215))
         self.searchClientCameraBox.setStyleSheet(u"QFrame#searchClientCameraBox {\n"
 "    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,\n"
@@ -192,51 +193,97 @@ class Ui_Form(object):
 
         self.content_3 = QWidget(self.searchClientCameraBox)
         self.content_3.setObjectName(u"content_3")
-        sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
-        sizePolicy2.setHorizontalStretch(0)
-        sizePolicy2.setVerticalStretch(0)
-        sizePolicy2.setHeightForWidth(self.content_3.sizePolicy().hasHeightForWidth())
-        self.content_3.setSizePolicy(sizePolicy2)
+        sizePolicy1.setHeightForWidth(self.content_3.sizePolicy().hasHeightForWidth())
+        self.content_3.setSizePolicy(sizePolicy1)
+        self.content_3.setMinimumSize(QSize(812, 409))
         self.content_3.setStyleSheet(u"")
         self.horizontalLayout_18 = QHBoxLayout(self.content_3)
         self.horizontalLayout_18.setSpacing(10)
         self.horizontalLayout_18.setObjectName(u"horizontalLayout_18")
+        self.horizontalLayout_18.setContentsMargins(-1, -1, 9, -1)
         self.camera_frame = CustomCameraFrameBackground(self.content_3)
         self.camera_frame.setObjectName(u"camera_frame")
         sizePolicy.setHeightForWidth(self.camera_frame.sizePolicy().hasHeightForWidth())
         self.camera_frame.setSizePolicy(sizePolicy)
         self.camera_frame.setMinimumSize(QSize(450, 350))
         self.camera_frame.setStyleSheet(u"#camera_frame{\n"
-"	margin-right : 20px\n"
+"	margin-right : 20px;\n"
+"\n"
 "}")
         self.horizontalLayout_22 = QHBoxLayout(self.camera_frame)
         self.horizontalLayout_22.setObjectName(u"horizontalLayout_22")
-        self.faceStatusBadge = QPushButton(self.camera_frame)
-        self.faceStatusBadge.setObjectName(u"faceStatusBadge")
-        self.faceStatusBadge.setStyleSheet(u"background-color : rgba(3, 40, 44, 150);\n"
+        self.stackedStatusBadge = QStackedWidget(self.camera_frame)
+        self.stackedStatusBadge.setObjectName(u"stackedStatusBadge")
+        self.stackedStatusBadge.setMinimumSize(QSize(160, 50))
+        self.stackedStatusBadge.setMaximumSize(QSize(200, 100))
+        self.detectedPage = QWidget()
+        self.detectedPage.setObjectName(u"detectedPage")
+        self.horizontalLayout = QHBoxLayout(self.detectedPage)
+        self.horizontalLayout.setObjectName(u"horizontalLayout")
+        self.faceStatusBadge_detected = QPushButton(self.detectedPage)
+        self.faceStatusBadge_detected.setObjectName(u"faceStatusBadge_detected")
+        self.faceStatusBadge_detected.setStyleSheet(u"background-color : rgba(3, 40, 44, 150);\n"
 "padding : 6px 10px;\n"
 "border-radius : 16px;\n"
 "font: 600 9pt \"Inter 18pt\";")
         icon3 = QIcon()
         icon3.addFile(u":/Images/Images/check2_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.faceStatusBadge.setIcon(icon3)
-        self.faceStatusBadge.setIconSize(QSize(20, 20))
+        self.faceStatusBadge_detected.setIcon(icon3)
+        self.faceStatusBadge_detected.setIconSize(QSize(20, 20))
 
-        self.horizontalLayout_22.addWidget(self.faceStatusBadge, 0, Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
+        self.horizontalLayout.addWidget(self.faceStatusBadge_detected)
+
+        self.stackedStatusBadge.addWidget(self.detectedPage)
+        self.noDetectedPage = QWidget()
+        self.noDetectedPage.setObjectName(u"noDetectedPage")
+        self.verticalLayout_7 = QVBoxLayout(self.noDetectedPage)
+        self.verticalLayout_7.setObjectName(u"verticalLayout_7")
+        self.faceStatusBadge_NoDetected = QPushButton(self.noDetectedPage)
+        self.faceStatusBadge_NoDetected.setObjectName(u"faceStatusBadge_NoDetected")
+        self.faceStatusBadge_NoDetected.setMinimumSize(QSize(150, 0))
+        self.faceStatusBadge_NoDetected.setMaximumSize(QSize(140, 16777215))
+        self.faceStatusBadge_NoDetected.setStyleSheet(u"background-color : rgba(244, 67, 54, 150);\n"
+"padding : 6px 10px;\n"
+"border-radius : 16px;\n"
+"font: 600 9pt \"Inter 18pt\";")
+        icon4 = QIcon()
+        icon4.addFile(u":/Images/Images/xCircle_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.faceStatusBadge_NoDetected.setIcon(icon4)
+        self.faceStatusBadge_NoDetected.setIconSize(QSize(20, 20))
+
+        self.verticalLayout_7.addWidget(self.faceStatusBadge_NoDetected)
+
+        self.stackedStatusBadge.addWidget(self.noDetectedPage)
+
+        self.horizontalLayout_22.addWidget(self.stackedStatusBadge, 0, Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
 
 
         self.horizontalLayout_18.addWidget(self.camera_frame)
 
-        self.result_detection_camera = CustomResultCameraDetectionBackground(self.content_3)
+        self.stackedRecognitionResult = QStackedWidget(self.content_3)
+        self.stackedRecognitionResult.setObjectName(u"stackedRecognitionResult")
+        self.stackedRecognitionResult.setMinimumSize(QSize(0, 0))
+        self.recognizedResultPage = QWidget()
+        self.recognizedResultPage.setObjectName(u"recognizedResultPage")
+        self.horizontalLayout_2 = QHBoxLayout(self.recognizedResultPage)
+        self.horizontalLayout_2.setSpacing(0)
+        self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
+        self.horizontalLayout_2.setContentsMargins(0, 22, 0, 0)
+        self.result_detection_camera = CustomResultCameraDetectionBackground(self.recognizedResultPage)
         self.result_detection_camera.setObjectName(u"result_detection_camera")
+        sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
+        sizePolicy2.setHorizontalStretch(0)
+        sizePolicy2.setVerticalStretch(0)
         sizePolicy2.setHeightForWidth(self.result_detection_camera.sizePolicy().hasHeightForWidth())
         self.result_detection_camera.setSizePolicy(sizePolicy2)
-        self.result_detection_camera.setMinimumSize(QSize(250, 150))
+        self.result_detection_camera.setMinimumSize(QSize(260, 113))
+        self.result_detection_camera.setMaximumSize(QSize(260, 999999))
         self.result_detection_camera.setStyleSheet(u"#result_detection_camera{\n"
+"\n"
 "}")
         self.verticalLayout_21 = QVBoxLayout(self.result_detection_camera)
         self.verticalLayout_21.setObjectName(u"verticalLayout_21")
-        self.verticalLayout_21.setContentsMargins(9, -1, -1, -1)
+        self.verticalLayout_21.setContentsMargins(0, 10, 0, 0)
         self.content_4 = QWidget(self.result_detection_camera)
         self.content_4.setObjectName(u"content_4")
         self.verticalLayout_17 = QVBoxLayout(self.content_4)
@@ -270,7 +317,310 @@ class Ui_Form(object):
         self.verticalLayout_21.addWidget(self.content_4, 0, Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
 
 
-        self.horizontalLayout_18.addWidget(self.result_detection_camera)
+        self.horizontalLayout_2.addWidget(self.result_detection_camera)
+
+        self.stackedRecognitionResult.addWidget(self.recognizedResultPage)
+        self.unRecognizedResultPage = QWidget()
+        self.unRecognizedResultPage.setObjectName(u"unRecognizedResultPage")
+        self.unRecognizedResultPage.setMinimumSize(QSize(250, 0))
+        self.horizontalLayout_3 = QHBoxLayout(self.unRecognizedResultPage)
+        self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
+        self.horizontalLayout_3.setContentsMargins(0, -1, 0, -1)
+        self.result_detection_camera_2 = QWidget(self.unRecognizedResultPage)
+        self.result_detection_camera_2.setObjectName(u"result_detection_camera_2")
+        sizePolicy2.setHeightForWidth(self.result_detection_camera_2.sizePolicy().hasHeightForWidth())
+        self.result_detection_camera_2.setSizePolicy(sizePolicy2)
+        self.result_detection_camera_2.setMinimumSize(QSize(122, 150))
+        self.result_detection_camera_2.setStyleSheet(u"#result_detection_camera_2{\n"
+"background-color: qradialgradient(cx:0, cy:0, radius:1.2, fx:0, fy:0,\n"
+"                                      stop:0 #321230,\n"
+"                                      stop:0.2 #241131,\n"
+"                                      stop:0.45 #121032,\n"
+"                                      stop:0.7 #0F0F31,\n"
+"                                      stop:1 #0C0F2D);\n"
+"    border: 1px solid #43339A;\n"
+"    border-radius: 16px;\n"
+"}")
+        self.verticalLayout_24 = QVBoxLayout(self.result_detection_camera_2)
+        self.verticalLayout_24.setSpacing(10)
+        self.verticalLayout_24.setObjectName(u"verticalLayout_24")
+        self.verticalLayout_24.setContentsMargins(9, -1, -1, 2)
+        self.content_8 = QWidget(self.result_detection_camera_2)
+        self.content_8.setObjectName(u"content_8")
+        self.verticalLayout_20 = QVBoxLayout(self.content_8)
+        self.verticalLayout_20.setObjectName(u"verticalLayout_20")
+        self.verticalLayout_20.setContentsMargins(0, 5, 0, 0)
+        self.label_2 = QLabel(self.content_8)
+        self.label_2.setObjectName(u"label_2")
+        self.label_2.setMinimumSize(QSize(100, 100))
+        self.label_2.setMaximumSize(QSize(100, 100))
+        self.label_2.setStyleSheet(u"background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5,\n"
+"                                      stop:0 #FC314B,\n"
+"                                      stop:0.48 #FC314B,\n"
+"                                      stop:0.50 rgba(252, 49, 75, 90),\n"
+"                                      stop:0.72 rgba(252, 49, 75, 65),\n"
+"                                      stop:0.74 rgba(252, 49, 75, 35),\n"
+"                                      stop:1 rgba(252, 49, 75, 0));\n"
+"color: white;\n"
+"font: bold 32px \"Segoe UI\";\n"
+"qproperty-alignment: AlignCenter;\n"
+"border: none;")
+
+        self.verticalLayout_20.addWidget(self.label_2, 0, Qt.AlignmentFlag.AlignHCenter)
+
+        self.label_31 = QLabel(self.content_8)
+        self.label_31.setObjectName(u"label_31")
+        self.label_31.setStyleSheet(u"font: 700 12pt \"Inter 28pt 28pt SemiBold\";\n"
+"color : #fff;")
+
+        self.verticalLayout_20.addWidget(self.label_31, 0, Qt.AlignmentFlag.AlignHCenter)
+
+        self.label_32 = QLabel(self.content_8)
+        self.label_32.setObjectName(u"label_32")
+        self.label_32.setStyleSheet(u"color : #eee;\n"
+"font-size : 11px;\n"
+"font-weight : 500")
+
+        self.verticalLayout_20.addWidget(self.label_32, 0, Qt.AlignmentFlag.AlignHCenter)
+
+
+        self.verticalLayout_24.addWidget(self.content_8, 0, Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
+
+        self.widget_2 = QWidget(self.result_detection_camera_2)
+        self.widget_2.setObjectName(u"widget_2")
+        self.verticalLayout_3 = QVBoxLayout(self.widget_2)
+        self.verticalLayout_3.setSpacing(10)
+        self.verticalLayout_3.setObjectName(u"verticalLayout_3")
+        self.label = QLabel(self.widget_2)
+        self.label.setObjectName(u"label")
+        self.label.setStyleSheet(u"color : rgb(195, 197, 247);\n"
+"font-weight : 500")
+
+        self.verticalLayout_3.addWidget(self.label, 0, Qt.AlignmentFlag.AlignHCenter)
+
+        self.register_2 = ClickableWidget(self.widget_2)
+        self.register_2.setObjectName(u"register_2")
+        sizePolicy3 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        sizePolicy3.setHorizontalStretch(0)
+        sizePolicy3.setVerticalStretch(0)
+        sizePolicy3.setHeightForWidth(self.register_2.sizePolicy().hasHeightForWidth())
+        self.register_2.setSizePolicy(sizePolicy3)
+        self.register_2.setMinimumSize(QSize(285, 0))
+        self.register_2.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.register_2.setStyleSheet(u"#register_2 {\n"
+"    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,\n"
+"                                      stop:0 #5A1FE6,\n"
+"                                      stop:0.22 #3B19AA,\n"
+"                                      stop:0.5 #301690,\n"
+"                                      stop:0.75 #2A1D9C,\n"
+"                                      stop:1 #213DCC);\n"
+"    border: 1px solid #6A3AE8;\n"
+"    border-radius: 14px;\n"
+"}\n"
+"\n"
+"#register_2:hover {\n"
+"    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,\n"
+"                                      stop:0 #6C33FA,\n"
+"                                      stop:0.22 #4B24C6,\n"
+"                                      stop:0.5 #3D1EAC,\n"
+"                                      stop:0.75 #3729BA,\n"
+"                                      stop:1 #2C50E8);\n"
+"    border: 1px solid #9B72FF;\n"
+"}\n"
+"\n"
+"#titleLabel {\n"
+"    color: #FFFFFF;\n"
+"    font: bold 16px \"Segoe UI\";\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"#subtitl"
+                        "eLabel {\n"
+"    color: #D6D0FF;\n"
+"    font: 13px \"Segoe UI\";\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"#iconLabel {\n"
+"    background-color: #4D24FC;\n"
+"    border-radius: 16px;\n"
+"}")
+        self.horizontalLayout_38 = QHBoxLayout(self.register_2)
+        self.horizontalLayout_38.setSpacing(20)
+        self.horizontalLayout_38.setObjectName(u"horizontalLayout_38")
+        self.horizontalLayout_38.setContentsMargins(10, 10, 10, 10)
+        self.widget_37 = QWidget(self.register_2)
+        self.widget_37.setObjectName(u"widget_37")
+        sizePolicy3.setHeightForWidth(self.widget_37.sizePolicy().hasHeightForWidth())
+        self.widget_37.setSizePolicy(sizePolicy3)
+        self.horizontalLayout_45 = QHBoxLayout(self.widget_37)
+        self.horizontalLayout_45.setSpacing(0)
+        self.horizontalLayout_45.setObjectName(u"horizontalLayout_45")
+        self.horizontalLayout_45.setContentsMargins(0, 0, 0, 0)
+        self.iconLabel = QLabel(self.widget_37)
+        self.iconLabel.setObjectName(u"iconLabel")
+        self.iconLabel.setMinimumSize(QSize(50, 50))
+        self.iconLabel.setMaximumSize(QSize(50, 50))
+        self.iconLabel.setStyleSheet(u"padding : 10px;\n"
+"background-color : rgba(107, 180, 254, 20);\n"
+"border : 1px solid rgba(107, 180, 254, 20);\n"
+"border-radius : 25px")
+        self.iconLabel.setPixmap(QPixmap(u":/Images/Images/addUser2_icon.png"))
+        self.iconLabel.setScaledContents(True)
+        self.iconLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.horizontalLayout_45.addWidget(self.iconLabel, 0, Qt.AlignmentFlag.AlignTop)
+
+        self.widget_39 = QWidget(self.widget_37)
+        self.widget_39.setObjectName(u"widget_39")
+        self.widget_39.setStyleSheet(u"")
+        self.verticalLayout_36 = QVBoxLayout(self.widget_39)
+        self.verticalLayout_36.setSpacing(0)
+        self.verticalLayout_36.setObjectName(u"verticalLayout_36")
+        self.verticalLayout_36.setContentsMargins(13, 0, 0, 0)
+        self.titleLabel = QLabel(self.widget_39)
+        self.titleLabel.setObjectName(u"titleLabel")
+        self.titleLabel.setStyleSheet(u"font: 600 11pt \"Inter 24pt\";")
+
+        self.verticalLayout_36.addWidget(self.titleLabel, 0, Qt.AlignmentFlag.AlignLeft)
+
+        self.subtitleLabel = QLabel(self.widget_39)
+        self.subtitleLabel.setObjectName(u"subtitleLabel")
+        self.subtitleLabel.setStyleSheet(u"font: 8pt \"Inter 24pt\";\n"
+"font-weight:500")
+
+        self.verticalLayout_36.addWidget(self.subtitleLabel)
+
+
+        self.horizontalLayout_45.addWidget(self.widget_39, 0, Qt.AlignmentFlag.AlignVCenter)
+
+
+        self.horizontalLayout_38.addWidget(self.widget_37, 0, Qt.AlignmentFlag.AlignLeft)
+
+        self.pushButton_12 = QPushButton(self.register_2)
+        self.pushButton_12.setObjectName(u"pushButton_12")
+        self.pushButton_12.setStyleSheet(u"border : none;")
+        icon5 = QIcon()
+        icon5.addFile(u":/Images/Images/rightArrow2_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.pushButton_12.setIcon(icon5)
+        self.pushButton_12.setIconSize(QSize(25, 25))
+
+        self.horizontalLayout_38.addWidget(self.pushButton_12, 0, Qt.AlignmentFlag.AlignRight)
+
+
+        self.verticalLayout_3.addWidget(self.register_2)
+
+        self.createReservationButton = QWidget(self.widget_2)
+        self.createReservationButton.setObjectName(u"createReservationButton")
+        sizePolicy3.setHeightForWidth(self.createReservationButton.sizePolicy().hasHeightForWidth())
+        self.createReservationButton.setSizePolicy(sizePolicy3)
+        self.createReservationButton.setMinimumSize(QSize(285, 0))
+        self.createReservationButton.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.createReservationButton.setStyleSheet(u"#createReservationButton {\n"
+"    background-color: #13173e;\n"
+"    border: 1px solid rgba(107, 180, 254, 20);\n"
+"    border-radius: 14px;\n"
+"}\n"
+"\n"
+"#createReservationButton:hover {\n"
+"    background-color: #1C2256;\n"
+"    border: 1px solid rgba(107, 180, 254, 90);\n"
+"}\n"
+"\n"
+"#createReservationButton:pressed {\n"
+"    background-color: #0F1232;\n"
+"    border: 1px solid rgba(107, 180, 254, 60);\n"
+"}\n"
+"\n"
+"#titleLabel {\n"
+"    color: #FFFFFF;\n"
+"    font: bold 16px \"Segoe UI\";\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"#subtitleLabel {\n"
+"    color: #D6D0FF;\n"
+"    font: 13px \"Segoe UI\";\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"#iconLabel {\n"
+"    background-color: #4D24FC;\n"
+"    border-radius: 16px;\n"
+"}")
+        self.horizontalLayout_39 = QHBoxLayout(self.createReservationButton)
+        self.horizontalLayout_39.setSpacing(20)
+        self.horizontalLayout_39.setObjectName(u"horizontalLayout_39")
+        self.horizontalLayout_39.setContentsMargins(10, 10, 10, 10)
+        self.widget_41 = QWidget(self.createReservationButton)
+        self.widget_41.setObjectName(u"widget_41")
+        sizePolicy3.setHeightForWidth(self.widget_41.sizePolicy().hasHeightForWidth())
+        self.widget_41.setSizePolicy(sizePolicy3)
+        self.horizontalLayout_47 = QHBoxLayout(self.widget_41)
+        self.horizontalLayout_47.setSpacing(0)
+        self.horizontalLayout_47.setObjectName(u"horizontalLayout_47")
+        self.horizontalLayout_47.setContentsMargins(0, 0, 0, 0)
+        self.iconLabel_2 = QLabel(self.widget_41)
+        self.iconLabel_2.setObjectName(u"iconLabel_2")
+        self.iconLabel_2.setMinimumSize(QSize(50, 50))
+        self.iconLabel_2.setMaximumSize(QSize(50, 50))
+        self.iconLabel_2.setStyleSheet(u"padding : 10px;\n"
+"background-color : rgba(107, 180, 254, 20);\n"
+"border : 1px solid rgba(107, 180, 254, 20);\n"
+"border-radius : 25px")
+        self.iconLabel_2.setPixmap(QPixmap(u":/Images/Images/booking_icon.png"))
+        self.iconLabel_2.setScaledContents(True)
+        self.iconLabel_2.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.horizontalLayout_47.addWidget(self.iconLabel_2, 0, Qt.AlignmentFlag.AlignTop)
+
+        self.widget_42 = QWidget(self.widget_41)
+        self.widget_42.setObjectName(u"widget_42")
+        self.widget_42.setStyleSheet(u"")
+        self.verticalLayout_37 = QVBoxLayout(self.widget_42)
+        self.verticalLayout_37.setSpacing(0)
+        self.verticalLayout_37.setObjectName(u"verticalLayout_37")
+        self.verticalLayout_37.setContentsMargins(13, 0, 0, 0)
+        self.titleLabel_2 = QLabel(self.widget_42)
+        self.titleLabel_2.setObjectName(u"titleLabel_2")
+        self.titleLabel_2.setStyleSheet(u"font: 600 11pt \"Inter 24pt\";")
+
+        self.verticalLayout_37.addWidget(self.titleLabel_2, 0, Qt.AlignmentFlag.AlignLeft)
+
+        self.subtitleLabel_2 = QLabel(self.widget_42)
+        self.subtitleLabel_2.setObjectName(u"subtitleLabel_2")
+        self.subtitleLabel_2.setStyleSheet(u"font: 8pt \"Inter 24pt\";\n"
+"font-weight:500;\n"
+"color : rgb(195, 197, 247);")
+
+        self.verticalLayout_37.addWidget(self.subtitleLabel_2)
+
+
+        self.horizontalLayout_47.addWidget(self.widget_42, 0, Qt.AlignmentFlag.AlignVCenter)
+
+
+        self.horizontalLayout_39.addWidget(self.widget_41, 0, Qt.AlignmentFlag.AlignLeft)
+
+        self.pushButton_13 = QPushButton(self.createReservationButton)
+        self.pushButton_13.setObjectName(u"pushButton_13")
+        self.pushButton_13.setStyleSheet(u"border : none;")
+        self.pushButton_13.setIcon(icon5)
+        self.pushButton_13.setIconSize(QSize(25, 25))
+
+        self.horizontalLayout_39.addWidget(self.pushButton_13, 0, Qt.AlignmentFlag.AlignRight)
+
+
+        self.verticalLayout_3.addWidget(self.createReservationButton)
+
+
+        self.verticalLayout_24.addWidget(self.widget_2)
+
+
+        self.horizontalLayout_3.addWidget(self.result_detection_camera_2)
+
+        self.stackedRecognitionResult.addWidget(self.unRecognizedResultPage)
+
+        self.horizontalLayout_18.addWidget(self.stackedRecognitionResult)
 
 
         self.verticalLayout_16.addWidget(self.content_3)
@@ -349,9 +699,9 @@ class Ui_Form(object):
 "	font: 500 10pt \"Inter 18pt\";\n"
 "	padding : 3px 5px\n"
 "")
-        icon4 = QIcon()
-        icon4.addFile(u":/Images/Images/group_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.facesNumber.setIcon(icon4)
+        icon6 = QIcon()
+        icon6.addFile(u":/Images/Images/group_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.facesNumber.setIcon(icon6)
         self.facesNumber.setIconSize(QSize(20, 20))
 
         self.horizontalLayout_36.addWidget(self.facesNumber, 0, Qt.AlignmentFlag.AlignRight)
@@ -496,6 +846,7 @@ class Ui_Form(object):
 
         self.action_addNoteCard = QWidget(self.content_7)
         self.action_addNoteCard.setObjectName(u"action_addNoteCard")
+        self.action_addNoteCard.setMinimumSize(QSize(116, 0))
         self.action_addNoteCard.setMaximumSize(QSize(140, 16777215))
         self.action_addNoteCard.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.action_addNoteCard.setStyleSheet(u"#action_addNoteCard{\n"
@@ -558,16 +909,18 @@ class Ui_Form(object):
 
         self.block2 = QWidget(self.widget)
         self.block2.setObjectName(u"block2")
+        sizePolicy1.setHeightForWidth(self.block2.sizePolicy().hasHeightForWidth())
+        self.block2.setSizePolicy(sizePolicy1)
         self.block2.setMinimumSize(QSize(200, 0))
         self.verticalLayout_47 = QVBoxLayout(self.block2)
         self.verticalLayout_47.setSpacing(10)
         self.verticalLayout_47.setObjectName(u"verticalLayout_47")
-        self.verticalLayout_47.setContentsMargins(-1, 0, -1, 10)
+        self.verticalLayout_47.setContentsMargins(-1, 0, 9, 0)
         self.guestInfo = QFrame(self.block2)
         self.guestInfo.setObjectName(u"guestInfo")
-        sizePolicy1.setHeightForWidth(self.guestInfo.sizePolicy().hasHeightForWidth())
-        self.guestInfo.setSizePolicy(sizePolicy1)
-        self.guestInfo.setMinimumSize(QSize(350, 480))
+        sizePolicy3.setHeightForWidth(self.guestInfo.sizePolicy().hasHeightForWidth())
+        self.guestInfo.setSizePolicy(sizePolicy3)
+        self.guestInfo.setMinimumSize(QSize(350, 495))
         self.guestInfo.setMaximumSize(QSize(900000, 16777215))
         self.guestInfo.setStyleSheet(u"QFrame#guestInfo {\n"
 "    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,\n"
@@ -643,9 +996,9 @@ class Ui_Form(object):
 "        stop:1 #3525A6);\n"
 "    border: 1px solid #5A45D6;\n"
 "}")
-        icon5 = QIcon()
-        icon5.addFile(u":/Images/Images/rightArrow_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.pushButton_10.setIcon(icon5)
+        icon7 = QIcon()
+        icon7.addFile(u":/Images/Images/rightArrow_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.pushButton_10.setIcon(icon7)
         self.pushButton_10.setIconSize(QSize(12, 12))
 
         self.horizontalLayout_27.addWidget(self.pushButton_10, 0, Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
@@ -653,7 +1006,13 @@ class Ui_Form(object):
 
         self.verticalLayout_22.addWidget(self.guestInfoHeader, 0, Qt.AlignmentFlag.AlignTop)
 
-        self.content_5 = QWidget(self.guestInfo)
+        self.stackedWidget = QStackedWidget(self.guestInfo)
+        self.stackedWidget.setObjectName(u"stackedWidget")
+        self.guestInfoShowPage = QWidget()
+        self.guestInfoShowPage.setObjectName(u"guestInfoShowPage")
+        self.verticalLayout_4 = QVBoxLayout(self.guestInfoShowPage)
+        self.verticalLayout_4.setObjectName(u"verticalLayout_4")
+        self.content_5 = QWidget(self.guestInfoShowPage)
         self.content_5.setObjectName(u"content_5")
         sizePolicy2.setHeightForWidth(self.content_5.sizePolicy().hasHeightForWidth())
         self.content_5.setSizePolicy(sizePolicy2)
@@ -730,8 +1089,8 @@ class Ui_Form(object):
 
         self.widget_21 = QWidget(self.content_5)
         self.widget_21.setObjectName(u"widget_21")
-        sizePolicy1.setHeightForWidth(self.widget_21.sizePolicy().hasHeightForWidth())
-        self.widget_21.setSizePolicy(sizePolicy1)
+        sizePolicy3.setHeightForWidth(self.widget_21.sizePolicy().hasHeightForWidth())
+        self.widget_21.setSizePolicy(sizePolicy3)
         self.widget_21.setMinimumSize(QSize(0, 200))
         self.verticalLayout_34 = QVBoxLayout(self.widget_21)
         self.verticalLayout_34.setObjectName(u"verticalLayout_34")
@@ -872,8 +1231,8 @@ class Ui_Form(object):
 
         self.roomCard = QWidget(self.widget_21)
         self.roomCard.setObjectName(u"roomCard")
-        sizePolicy1.setHeightForWidth(self.roomCard.sizePolicy().hasHeightForWidth())
-        self.roomCard.setSizePolicy(sizePolicy1)
+        sizePolicy3.setHeightForWidth(self.roomCard.sizePolicy().hasHeightForWidth())
+        self.roomCard.setSizePolicy(sizePolicy3)
         self.roomCard.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.roomCard.setStyleSheet(u"#roomCard {\n"
 "    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,\n"
@@ -903,8 +1262,8 @@ class Ui_Form(object):
         self.horizontalLayout_35.setContentsMargins(15, 10, 15, 10)
         self.widget_33 = QWidget(self.roomCard)
         self.widget_33.setObjectName(u"widget_33")
-        sizePolicy1.setHeightForWidth(self.widget_33.sizePolicy().hasHeightForWidth())
-        self.widget_33.setSizePolicy(sizePolicy1)
+        sizePolicy3.setHeightForWidth(self.widget_33.sizePolicy().hasHeightForWidth())
+        self.widget_33.setSizePolicy(sizePolicy3)
         self.horizontalLayout_41 = QHBoxLayout(self.widget_33)
         self.horizontalLayout_41.setObjectName(u"horizontalLayout_41")
         self.horizontalLayout_41.setContentsMargins(0, 0, 0, 0)
@@ -950,9 +1309,9 @@ class Ui_Form(object):
         self.pushButton_11 = QPushButton(self.roomCard)
         self.pushButton_11.setObjectName(u"pushButton_11")
         self.pushButton_11.setStyleSheet(u"border : none;")
-        icon6 = QIcon()
-        icon6.addFile(u":/Images/Images/rightAngle_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.pushButton_11.setIcon(icon6)
+        icon8 = QIcon()
+        icon8.addFile(u":/Images/Images/rightAngle_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.pushButton_11.setIcon(icon8)
         self.pushButton_11.setIconSize(QSize(20, 20))
 
         self.horizontalLayout_35.addWidget(self.pushButton_11, 0, Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
@@ -964,7 +1323,350 @@ class Ui_Form(object):
         self.verticalLayout_27.addWidget(self.widget_21, 0, Qt.AlignmentFlag.AlignTop)
 
 
-        self.verticalLayout_22.addWidget(self.content_5)
+        self.verticalLayout_4.addWidget(self.content_5)
+
+        self.stackedWidget.addWidget(self.guestInfoShowPage)
+        self.guestInfoEditPage = QWidget()
+        self.guestInfoEditPage.setObjectName(u"guestInfoEditPage")
+        self.verticalLayout_5 = QVBoxLayout(self.guestInfoEditPage)
+        self.verticalLayout_5.setObjectName(u"verticalLayout_5")
+        self.content_6 = QWidget(self.guestInfoEditPage)
+        self.content_6.setObjectName(u"content_6")
+        sizePolicy2.setHeightForWidth(self.content_6.sizePolicy().hasHeightForWidth())
+        self.content_6.setSizePolicy(sizePolicy2)
+        self.content_6.setStyleSheet(u"")
+        self.verticalLayout_28 = QVBoxLayout(self.content_6)
+        self.verticalLayout_28.setSpacing(2)
+        self.verticalLayout_28.setObjectName(u"verticalLayout_28")
+        self.verticalLayout_28.setContentsMargins(-1, 0, 4, -1)
+        self.guestInfoContentHeader_2 = QWidget(self.content_6)
+        self.guestInfoContentHeader_2.setObjectName(u"guestInfoContentHeader_2")
+        self.horizontalLayout_50 = QHBoxLayout(self.guestInfoContentHeader_2)
+        self.horizontalLayout_50.setObjectName(u"horizontalLayout_50")
+        self.horizontalLayout_50.setContentsMargins(-1, 0, -1, 0)
+        self.avatrGuest_2 = QLabel(self.guestInfoContentHeader_2)
+        self.avatrGuest_2.setObjectName(u"avatrGuest_2")
+        self.avatrGuest_2.setMinimumSize(QSize(100, 100))
+        self.avatrGuest_2.setMaximumSize(QSize(100, 100))
+        self.avatrGuest_2.setStyleSheet(u"QLabel#avatrGuest_2 {\n"
+"    background: transparent;\n"
+"    border: 3px solid #2EF2B0;\n"
+"    border-radius: 50px;\n"
+"}")
+        self.avatrGuest_2.setScaledContents(True)
+
+        self.horizontalLayout_50.addWidget(self.avatrGuest_2)
+
+        self.widget_45 = QWidget(self.guestInfoContentHeader_2)
+        self.widget_45.setObjectName(u"widget_45")
+        self.widget_45.setMinimumSize(QSize(0, 0))
+        self.verticalLayout_6 = QVBoxLayout(self.widget_45)
+        self.verticalLayout_6.setSpacing(0)
+        self.verticalLayout_6.setObjectName(u"verticalLayout_6")
+        self.guestInfoNameInput = QLineEdit(self.widget_45)
+        self.guestInfoNameInput.setObjectName(u"guestInfoNameInput")
+        self.guestInfoNameInput.setMinimumSize(QSize(150, 30))
+        self.guestInfoNameInput.setStyleSheet(u"#guestInfoNameInput{\n"
+"	border:none;\n"
+"	font: 700 17pt \"Inter 28pt 28pt SemiBold\";\n"
+"}")
+
+        self.verticalLayout_6.addWidget(self.guestInfoNameInput)
+
+        self.stackedStatusBadge_2 = QStackedWidget(self.widget_45)
+        self.stackedStatusBadge_2.setObjectName(u"stackedStatusBadge_2")
+        self.stackedStatusBadge_2.setMinimumSize(QSize(140, 50))
+        self.stackedStatusBadge_2.setMaximumSize(QSize(160, 100))
+        self.detectedPage_2 = QWidget()
+        self.detectedPage_2.setObjectName(u"detectedPage_2")
+        self.horizontalLayout_6 = QHBoxLayout(self.detectedPage_2)
+        self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
+        self.faceStatusBadge_detected_2 = QPushButton(self.detectedPage_2)
+        self.faceStatusBadge_detected_2.setObjectName(u"faceStatusBadge_detected_2")
+        self.faceStatusBadge_detected_2.setStyleSheet(u"background-color : rgba(3, 40, 44, 150);\n"
+"padding : 6px 10px;\n"
+"border-radius : 16px;\n"
+"font: 600 9pt \"Inter 18pt\";")
+        self.faceStatusBadge_detected_2.setIcon(icon3)
+        self.faceStatusBadge_detected_2.setIconSize(QSize(20, 20))
+
+        self.horizontalLayout_6.addWidget(self.faceStatusBadge_detected_2)
+
+        self.stackedStatusBadge_2.addWidget(self.detectedPage_2)
+        self.noDetectedPage_2 = QWidget()
+        self.noDetectedPage_2.setObjectName(u"noDetectedPage_2")
+        self.horizontalLayout_7 = QHBoxLayout(self.noDetectedPage_2)
+        self.horizontalLayout_7.setObjectName(u"horizontalLayout_7")
+        self.faceStatusBadge_NoDetected_2 = QPushButton(self.noDetectedPage_2)
+        self.faceStatusBadge_NoDetected_2.setObjectName(u"faceStatusBadge_NoDetected_2")
+        self.faceStatusBadge_NoDetected_2.setMinimumSize(QSize(150, 0))
+        self.faceStatusBadge_NoDetected_2.setMaximumSize(QSize(140, 16777215))
+        self.faceStatusBadge_NoDetected_2.setStyleSheet(u"background-color : rgba(244, 67, 54, 150);\n"
+"padding : 6px 10px;\n"
+"border-radius : 16px;\n"
+"font: 600 9pt \"Inter 18pt\";")
+        self.faceStatusBadge_NoDetected_2.setIcon(icon4)
+        self.faceStatusBadge_NoDetected_2.setIconSize(QSize(20, 20))
+
+        self.horizontalLayout_7.addWidget(self.faceStatusBadge_NoDetected_2)
+
+        self.stackedStatusBadge_2.addWidget(self.noDetectedPage_2)
+
+        self.verticalLayout_6.addWidget(self.stackedStatusBadge_2, 0, Qt.AlignmentFlag.AlignTop)
+
+
+        self.horizontalLayout_50.addWidget(self.widget_45, 0, Qt.AlignmentFlag.AlignVCenter)
+
+
+        self.verticalLayout_28.addWidget(self.guestInfoContentHeader_2, 0, Qt.AlignmentFlag.AlignLeft)
+
+        self.widget_22 = QWidget(self.content_6)
+        self.widget_22.setObjectName(u"widget_22")
+        sizePolicy3.setHeightForWidth(self.widget_22.sizePolicy().hasHeightForWidth())
+        self.widget_22.setSizePolicy(sizePolicy3)
+        self.widget_22.setMinimumSize(QSize(0, 200))
+        self.verticalLayout_44 = QVBoxLayout(self.widget_22)
+        self.verticalLayout_44.setObjectName(u"verticalLayout_44")
+        self.verticalLayout_44.setContentsMargins(-1, 0, -1, -1)
+        self.emailItem_2 = QWidget(self.widget_22)
+        self.emailItem_2.setObjectName(u"emailItem_2")
+        self.emailItem_2.setStyleSheet(u"#emailItem{\n"
+"	border-radius : 12px;\n"
+"}\n"
+"#emailItem:hover {\n"
+"	background-color: qlineargradient(\n"
+"       	 	x1:0, y1:0, x2:1, y2:1,\n"
+"       		 stop:0   rgba(38, 30, 140, 185),\n"
+"        	 stop:0.5 rgba(22, 22, 75, 185),\n"
+"       		 stop:1   rgba(42, 33, 115, 185)\n"
+"    );\n"
+"}")
+        self.horizontalLayout_52 = QHBoxLayout(self.emailItem_2)
+        self.horizontalLayout_52.setSpacing(20)
+        self.horizontalLayout_52.setObjectName(u"horizontalLayout_52")
+        self.horizontalLayout_52.setContentsMargins(-1, -1, -1, 0)
+        self.label_40 = QLabel(self.emailItem_2)
+        self.label_40.setObjectName(u"label_40")
+        self.label_40.setMinimumSize(QSize(25, 25))
+        self.label_40.setMaximumSize(QSize(25, 25))
+        self.label_40.setPixmap(QPixmap(u":/Images/Images/email_icon.png"))
+        self.label_40.setScaledContents(True)
+
+        self.horizontalLayout_52.addWidget(self.label_40)
+
+        self.guestInfoEmailInput = QLineEdit(self.emailItem_2)
+        self.guestInfoEmailInput.setObjectName(u"guestInfoEmailInput")
+        self.guestInfoEmailInput.setMinimumSize(QSize(0, 30))
+        self.guestInfoEmailInput.setStyleSheet(u"color : rgb(195, 197, 247);\n"
+"font: 500 10pt \"Inter 18pt\";\n"
+"border:none")
+
+        self.horizontalLayout_52.addWidget(self.guestInfoEmailInput)
+
+
+        self.verticalLayout_44.addWidget(self.emailItem_2)
+
+        self.phoneItem_2 = QWidget(self.widget_22)
+        self.phoneItem_2.setObjectName(u"phoneItem_2")
+        self.phoneItem_2.setStyleSheet(u"#phoneItem{\n"
+"	border-radius : 12px;\n"
+"}\n"
+"#phoneItem:hover {\n"
+"	background-color: qlineargradient(\n"
+"       	 	x1:0, y1:0, x2:1, y2:1,\n"
+"       		 stop:0   rgba(38, 30, 140, 185),\n"
+"        	 stop:0.5 rgba(22, 22, 75, 185),\n"
+"       		 stop:1   rgba(42, 33, 115, 185)\n"
+"    );\n"
+"}")
+        self.horizontalLayout_4 = QHBoxLayout(self.phoneItem_2)
+        self.horizontalLayout_4.setSpacing(20)
+        self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
+        self.horizontalLayout_4.setContentsMargins(-1, -1, -1, 0)
+        self.label_28 = QLabel(self.phoneItem_2)
+        self.label_28.setObjectName(u"label_28")
+        self.label_28.setMinimumSize(QSize(20, 20))
+        self.label_28.setMaximumSize(QSize(20, 20))
+        self.label_28.setPixmap(QPixmap(u":/Images/Images/call_icon.png"))
+        self.label_28.setScaledContents(True)
+
+        self.horizontalLayout_4.addWidget(self.label_28)
+
+        self.guestInfoEmailInput_2 = QLineEdit(self.phoneItem_2)
+        self.guestInfoEmailInput_2.setObjectName(u"guestInfoEmailInput_2")
+        self.guestInfoEmailInput_2.setMinimumSize(QSize(0, 30))
+        self.guestInfoEmailInput_2.setStyleSheet(u"color : rgb(195, 197, 247);\n"
+"font: 500 10pt \"Inter 18pt\";\n"
+"border:none")
+
+        self.horizontalLayout_4.addWidget(self.guestInfoEmailInput_2)
+
+
+        self.verticalLayout_44.addWidget(self.phoneItem_2)
+
+        self.passportItem_2 = QWidget(self.widget_22)
+        self.passportItem_2.setObjectName(u"passportItem_2")
+        self.passportItem_2.setStyleSheet(u"#passportItem{\n"
+"	border-radius : 12px;\n"
+"\n"
+"}\n"
+"#passportItem:hover {\n"
+"	background-color: qlineargradient(\n"
+"       	 	x1:0, y1:0, x2:1, y2:1,\n"
+"       		 stop:0   rgba(38, 30, 140, 185),\n"
+"        	 stop:0.5 rgba(22, 22, 75, 185),\n"
+"       		 stop:1   rgba(42, 33, 115, 185)\n"
+"    );\n"
+"}")
+        self.horizontalLayout_5 = QHBoxLayout(self.passportItem_2)
+        self.horizontalLayout_5.setSpacing(12)
+        self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
+        self.horizontalLayout_5.setContentsMargins(-1, -1, -1, 0)
+        self.label_41 = QLabel(self.passportItem_2)
+        self.label_41.setObjectName(u"label_41")
+        self.label_41.setMinimumSize(QSize(30, 30))
+        self.label_41.setMaximumSize(QSize(25, 25))
+        self.label_41.setPixmap(QPixmap(u":/Images/Images/international_passport_icon.png"))
+        self.label_41.setScaledContents(True)
+
+        self.horizontalLayout_5.addWidget(self.label_41)
+
+        self.guestInfoEmailInput_3 = QLineEdit(self.passportItem_2)
+        self.guestInfoEmailInput_3.setObjectName(u"guestInfoEmailInput_3")
+        self.guestInfoEmailInput_3.setMinimumSize(QSize(0, 30))
+        self.guestInfoEmailInput_3.setStyleSheet(u"color : rgb(195, 197, 247);\n"
+"font: 500 10pt \"Inter 18pt\";\n"
+"border:none")
+
+        self.horizontalLayout_5.addWidget(self.guestInfoEmailInput_3)
+
+
+        self.verticalLayout_44.addWidget(self.passportItem_2)
+
+        self.currentReservationItem_2 = QWidget(self.widget_22)
+        self.currentReservationItem_2.setObjectName(u"currentReservationItem_2")
+        self.currentReservationItem_2.setStyleSheet(u"#currentReservationItem_2{\n"
+"	border-top : 1px solid rgba(58, 52, 103,80);\n"
+"}")
+        self.horizontalLayout_55 = QHBoxLayout(self.currentReservationItem_2)
+        self.horizontalLayout_55.setSpacing(20)
+        self.horizontalLayout_55.setObjectName(u"horizontalLayout_55")
+        self.label_58 = QLabel(self.currentReservationItem_2)
+        self.label_58.setObjectName(u"label_58")
+        self.label_58.setMinimumSize(QSize(25, 25))
+        self.label_58.setMaximumSize(QSize(30, 30))
+        self.label_58.setPixmap(QPixmap(u":/Images/Images/hotel_bell_icon.png"))
+        self.label_58.setScaledContents(True)
+
+        self.horizontalLayout_55.addWidget(self.label_58)
+
+        self.label_59 = QLabel(self.currentReservationItem_2)
+        self.label_59.setObjectName(u"label_59")
+        self.label_59.setStyleSheet(u"color : rgb(195, 197, 247);\n"
+"font: 500 10pt \"Inter 18pt\";")
+
+        self.horizontalLayout_55.addWidget(self.label_59, 0, Qt.AlignmentFlag.AlignVCenter)
+
+
+        self.verticalLayout_44.addWidget(self.currentReservationItem_2)
+
+        self.roomCard_2 = QWidget(self.widget_22)
+        self.roomCard_2.setObjectName(u"roomCard_2")
+        sizePolicy3.setHeightForWidth(self.roomCard_2.sizePolicy().hasHeightForWidth())
+        self.roomCard_2.setSizePolicy(sizePolicy3)
+        self.roomCard_2.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.roomCard_2.setStyleSheet(u"#roomCard_2 {\n"
+"    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,\n"
+"        stop:0 #1B2766,\n"
+"        stop:0.55 #222478,\n"
+"        stop:1 #3C35C4);\n"
+"    border: 1px solid #34489E;\n"
+"    border-radius: 14px;\n"
+"}\n"
+"\n"
+"#roomCard_2 QLabel {\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"    color: #C9CCFF;\n"
+"}\n"
+"\n"
+"#roomCard_2:hover {\n"
+"    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,\n"
+"        stop:0 #243585,\n"
+"        stop:0.55 #2E30A0,\n"
+"        stop:1 #5248E8);\n"
+"    border: 1px solid #7B8CFF;\n"
+"}")
+        self.horizontalLayout_56 = QHBoxLayout(self.roomCard_2)
+        self.horizontalLayout_56.setSpacing(0)
+        self.horizontalLayout_56.setObjectName(u"horizontalLayout_56")
+        self.horizontalLayout_56.setContentsMargins(15, 10, 15, 10)
+        self.widget_46 = QWidget(self.roomCard_2)
+        self.widget_46.setObjectName(u"widget_46")
+        sizePolicy3.setHeightForWidth(self.widget_46.sizePolicy().hasHeightForWidth())
+        self.widget_46.setSizePolicy(sizePolicy3)
+        self.horizontalLayout_57 = QHBoxLayout(self.widget_46)
+        self.horizontalLayout_57.setObjectName(u"horizontalLayout_57")
+        self.horizontalLayout_57.setContentsMargins(0, 0, 0, 0)
+        self.label_60 = QLabel(self.widget_46)
+        self.label_60.setObjectName(u"label_60")
+        self.label_60.setMinimumSize(QSize(50, 50))
+        self.label_60.setMaximumSize(QSize(50, 50))
+        self.label_60.setStyleSheet(u"padding : 10px;\n"
+"background-color : rgba(107, 180, 254, 20);\n"
+"border : 1px solid rgba(107, 180, 254, 20);\n"
+"border-radius : 25px")
+        self.label_60.setPixmap(QPixmap(u":/Images/Images/bed2_icon.png"))
+        self.label_60.setScaledContents(True)
+        self.label_60.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.horizontalLayout_57.addWidget(self.label_60, 0, Qt.AlignmentFlag.AlignTop)
+
+        self.widget_47 = QWidget(self.widget_46)
+        self.widget_47.setObjectName(u"widget_47")
+        self.widget_47.setStyleSheet(u"")
+        self.verticalLayout_48 = QVBoxLayout(self.widget_47)
+        self.verticalLayout_48.setSpacing(0)
+        self.verticalLayout_48.setObjectName(u"verticalLayout_48")
+        self.verticalLayout_48.setContentsMargins(13, 0, 0, 0)
+        self.label_61 = QLabel(self.widget_47)
+        self.label_61.setObjectName(u"label_61")
+        self.label_61.setStyleSheet(u"font: 600 14pt \"Inter 24pt\";")
+
+        self.verticalLayout_48.addWidget(self.label_61, 0, Qt.AlignmentFlag.AlignLeft)
+
+        self.label_65 = QLabel(self.widget_47)
+        self.label_65.setObjectName(u"label_65")
+        self.label_65.setStyleSheet(u"font: 9pt \"Inter 24pt\";")
+
+        self.verticalLayout_48.addWidget(self.label_65)
+
+
+        self.horizontalLayout_57.addWidget(self.widget_47, 0, Qt.AlignmentFlag.AlignVCenter)
+
+
+        self.horizontalLayout_56.addWidget(self.widget_46)
+
+        self.pushButton_15 = QPushButton(self.roomCard_2)
+        self.pushButton_15.setObjectName(u"pushButton_15")
+        self.pushButton_15.setStyleSheet(u"border : none;")
+        self.pushButton_15.setIcon(icon8)
+        self.pushButton_15.setIconSize(QSize(20, 20))
+
+        self.horizontalLayout_56.addWidget(self.pushButton_15, 0, Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
+
+
+        self.verticalLayout_44.addWidget(self.roomCard_2, 0, Qt.AlignmentFlag.AlignTop)
+
+
+        self.verticalLayout_28.addWidget(self.widget_22, 0, Qt.AlignmentFlag.AlignTop)
+
+
+        self.verticalLayout_5.addWidget(self.content_6)
+
+        self.stackedWidget.addWidget(self.guestInfoEditPage)
+
+        self.verticalLayout_22.addWidget(self.stackedWidget)
 
 
         self.verticalLayout_47.addWidget(self.guestInfo, 0, Qt.AlignmentFlag.AlignTop)
@@ -1030,6 +1732,9 @@ class Ui_Form(object):
 
         self.retranslateUi(Form)
 
+        self.stackedRecognitionResult.setCurrentIndex(1)
+
+
         QMetaObject.connectSlotsByName(Form)
     # setupUi
 
@@ -1041,10 +1746,23 @@ class Ui_Form(object):
         self.pushButton_5.setText(QCoreApplication.translate("Form", u"Live", None))
         self.uploadFileButton.setText("")
         self.pushButton_6.setText("")
-        self.faceStatusBadge.setText(QCoreApplication.translate("Form", u"   Face detected", None))
+        self.faceStatusBadge_detected.setText(QCoreApplication.translate("Form", u"   Face detected", None))
+        self.faceStatusBadge_NoDetected.setText(QCoreApplication.translate("Form", u"  No Face detected", None))
         self.label_21.setText("")
         self.label_22.setText(QCoreApplication.translate("Form", u"Face Recognized", None))
         self.label_23.setText(QCoreApplication.translate("Form", u"Guest found in database", None))
+        self.label_2.setText(QCoreApplication.translate("Form", u"?", None))
+        self.label_31.setText(QCoreApplication.translate("Form", u"Face Not Recognized", None))
+        self.label_32.setText(QCoreApplication.translate("Form", u"This person is not found in our database", None))
+        self.label.setText(QCoreApplication.translate("Form", u"you can choose one of the following actions :", None))
+        self.iconLabel.setText("")
+        self.titleLabel.setText(QCoreApplication.translate("Form", u"Registre New Guestt", None))
+        self.subtitleLabel.setText(QCoreApplication.translate("Form", u"Add this persion to the system", None))
+        self.pushButton_12.setText("")
+        self.iconLabel_2.setText("")
+        self.titleLabel_2.setText(QCoreApplication.translate("Form", u"Create Reservation", None))
+        self.subtitleLabel_2.setText(QCoreApplication.translate("Form", u"Book a room for this guest", None))
+        self.pushButton_13.setText("")
         self.label_63.setText("")
         self.label_64.setText(QCoreApplication.translate("Form", u"Detected Faces", None))
         self.facesNumber.setText(QCoreApplication.translate("Form", u" 1 Face", None))
@@ -1073,6 +1791,23 @@ class Ui_Form(object):
         self.label_57.setText(QCoreApplication.translate("Form", u"Deluxe Room", None))
         self.label_62.setText(QCoreApplication.translate("Form", u"Apr 28 - Apr 30, 2026", None))
         self.pushButton_11.setText("")
+        self.avatrGuest_2.setText("")
+        self.guestInfoNameInput.setText(QCoreApplication.translate("Form", u"hhhhhhh", None))
+        self.guestInfoNameInput.setPlaceholderText(QCoreApplication.translate("Form", u"Guest Name ", None))
+        self.faceStatusBadge_detected_2.setText(QCoreApplication.translate("Form", u"   Face detected", None))
+        self.faceStatusBadge_NoDetected_2.setText(QCoreApplication.translate("Form", u"  No Face detected", None))
+        self.label_40.setText("")
+        self.guestInfoEmailInput.setPlaceholderText(QCoreApplication.translate("Form", u"guest.exemple@gmail.com", None))
+        self.label_28.setText("")
+        self.guestInfoEmailInput_2.setPlaceholderText(QCoreApplication.translate("Form", u"+216 54 879 654", None))
+        self.label_41.setText("")
+        self.guestInfoEmailInput_3.setPlaceholderText(QCoreApplication.translate("Form", u"A08961244", None))
+        self.label_58.setText("")
+        self.label_59.setText(QCoreApplication.translate("Form", u"Current reservations", None))
+        self.label_60.setText("")
+        self.label_61.setText(QCoreApplication.translate("Form", u"Deluxe Room", None))
+        self.label_65.setText(QCoreApplication.translate("Form", u"Apr 28 - Apr 30, 2026", None))
+        self.pushButton_15.setText("")
         self.label_76.setText("")
         self.label_75.setText(QCoreApplication.translate("Form", u"Your Security, Our Priority", None))
         self.label_77.setText(QCoreApplication.translate("Form", u"Advanced face recognition for a safer and smarter stay", None))

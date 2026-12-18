@@ -6,10 +6,7 @@ from uuid import uuid4
 TABLE = "persons"
 
 def load_persons():
-
-    response = supabase.table("persons").select("id, full_name, category, status, embedding").execute()
-    print("---------------------")
-    print(response.data)
+    response = supabase.table("persons").select("id, full_name, phone, email, passport, category, status, embedding, created_at").execute()
     return response.data
 
 

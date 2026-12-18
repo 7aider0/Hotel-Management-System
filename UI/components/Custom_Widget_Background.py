@@ -451,9 +451,7 @@ class Selector(QObject):
 
                     item.setProperty("selected", selected)
 
-                    visible_card = item.findChild(
-                        QWidget, "faceDetectedCard"
-                    )
+                    visible_card = item.findChild( QWidget, "faceDetectedCard" )
 
                     if visible_card:
                         visible_card.setProperty("selected", selected)

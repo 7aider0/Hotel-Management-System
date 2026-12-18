@@ -10,9 +10,7 @@ class FaceCard(QWidget) :
         self.ui.setupUi(self)
         self.faceData = faceData
 
-        print("------------------ yess")
-        print(faceData["image"])
-        self.ui.name_label.setText(faceData["name"])
-        self.ui.accuracy_label.setText(faceData["accuracy"])
         set_avatar(self.ui.avatar_label, faceData["image"], radius=23)
+        self.ui.name_label.setText(faceData["full_name"])
+        self.ui.accuracy_label.setText(faceData["accuracy"])
 
