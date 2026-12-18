@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="Images">
+    <file>../../../Images/chevron_down_icon.png</file>
+    <file>../../../Images/check_white_icon.png</file>
+    <file>../../../Images/camera_icon.png</file>
+  </qresource>
+</RCC>
