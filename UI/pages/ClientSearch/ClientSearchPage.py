@@ -66,16 +66,19 @@ class ClientSearchPage(QWidget) :
 
         # Add animation Flip Card when i hover on it
         FlipEffect(self.ui.result_detection_camera)
+        FlipEffect(self.ui.WaitingInputCard)
 
         set_avatar(self.ui.avatrGuest, "guest_photo.png")
 
         self.ui.uploadFileButton.clicked.connect(self.upload_image)
+        self.ui.uploadFileButton_2.clicked.connect(self.upload_image)
 
         self.face_index = FaceIndex()
         self.face_index.load(load_persons())
 
-        self.ui.register_2.clicked.connect(lambda:self.ui.stackedWidget.setCurrentWidget(self.ui.guestInfoEditPage))
-        print(self.ui.register_2.styleSheet())
+        self.ui.registreGuestButton.clicked.connect(lambda:self.ui.stackedGuestInfo.setCurrentWidget(self.ui.guestInfoEditPage))
+        self.ui.stackedImageDetection.setCurrentWidget(self.ui.NoImageInsertedPage)
+
         self.refresh_cards()
 
     def upload_image(self):
@@ -94,6 +97,8 @@ class ClientSearchPage(QWidget) :
 
         # Wait for confirmation
         if dialog.exec():
+            self.ui.stackedImageDetection.setCurrentWidget(self.ui.ImageInsertedPage)
+
             self.selected_image_path = dialog.cropped_paths
 
             print("Image confirmed:", self.selected_image_path)
@@ -112,6 +117,7 @@ class ClientSearchPage(QWidget) :
                         "phone": guest["phone"] if guest else "+216 00 000 000",
                         "passport": guest["passport"] if guest else "A00000000",
                         "created_at": guest["created_at"] if guest else "00/00/0000",
+                        "notes": guest["notes"] if guest else "Empty ...",
                         "statusRecognition": "Recognized" if guest else "Unrecognized",
                         "accuracy": f"{guest['distance']:.2f}" if guest else "-",
                         "image": face_image,
@@ -144,10 +150,11 @@ class ClientSearchPage(QWidget) :
             self.ui.stackedRecognitionResult.setCurrentWidget(self.ui.recognizedResultPage)
         else :
             self.ui.stackedRecognitionResult.setCurrentWidget(self.ui.unRecognizedResultPage)
+
     def refresh_cards(self):
         # remove the old cards
         for card in self.cardWidgets:
-            self.ui.detectedFaces_layout.removeWidget(card)
+            self.ui.detectedFaces_layout_3.removeWidget(card)
             card.hide()
             card.deleteLater()
 
@@ -156,7 +163,7 @@ class ClientSearchPage(QWidget) :
         for index,face in enumerate(self.facesDetected):
             card = FaceCard(face)
             self.cardWidgets.append(card)
-            self.ui.detectedFaces_layout.addWidget(card)
+            self.ui.detectedFaces_layout_3.addWidget(card)
 
             if index == 0 :
                 self.update_selected_card(card)
@@ -164,10 +171,14 @@ class ClientSearchPage(QWidget) :
 
         self.ui.facesNumber.setText(f"{len(self.facesDetected)} Face(s)")
 
-        if len(self.facesDetected) > 0 :
+        if len(self.facesDetected) == 0 :
+            self.ui.stackedDetectedFacesList.setCurrentWidget(self.ui.detectedEmptyListPage)
             self.ui.stackedStatusBadge.setCurrentWidget(self.ui.detectedPage)
+            self.ui.stackedGuestInfo.setCurrentWidget(self.ui.guestInfoDefaultPage)
         else :
+            self.ui.stackedDetectedFacesList.setCurrentWidget(self.ui.detectedListPage)
             self.ui.stackedStatusBadge.setCurrentWidget(self.ui.noDetectedPage)
+            self.ui.stackedGuestInfo.setCurrentWidget(self.ui.guestInfoShowPage)
 
         self.selector = Selector(self.cardWidgets)
         self.selector.selection_changed.connect(self.update_selected_card)

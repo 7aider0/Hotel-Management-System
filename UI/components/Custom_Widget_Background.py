@@ -2,6 +2,7 @@
 from pathlib import Path
 from tkinter import image_names
 import cv2
+from Recognition.CameraThreads import CaptureThread, DetectionThread
 
 from PySide6.QtWidgets import (
     QWidget,
@@ -26,9 +27,10 @@ from PySide6.QtCore import (
     QEvent,
     QVariantAnimation,
     QEasingCurve,
-    QRectF, Signal
+    QRectF, Signal,QTimer
 )
 
+from Recognition.FaceRecognitionCamera import FaceRecognitionCamera
 # Centralized project paths
 from config.paths import IMAGES_DIR
 
@@ -57,16 +59,13 @@ def to_pixmap(source):
 # =====================================================
 
 class BackgroundPainter:
+    background = None
+    border_radius = 0
+    border_width = 0
+    border_color = QColor("#643cbc")
+    transform_mode = Qt.TransformationMode.SmoothTransformation
 
-    def setup_background(
-            self,
-            filename,
-            borderRadius,
-            borderWidth,
-            borderColor=None,
-            isFilePathAbsolute=False,
-            isOpenCVImage=False
-    ):
+    def setup_background(self,filename,borderRadius,borderWidth,borderColor=None,isFilePathAbsolute=False,isOpenCVImage=False):
 
         if isOpenCVImage:
 
@@ -111,54 +110,54 @@ class BackgroundPainter:
 
     def paintEvent(self, event):
 
+        if self.background is None or self.background.isNull():
+            return
+
         painter = QPainter(self)
+        try:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
 
-        painter.setRenderHint(
-            QPainter.RenderHint.Antialiasing
-        )
 
-        painter.setRenderHint(
-            QPainter.RenderHint.SmoothPixmapTransform
-        )
+            rect = QRectF(self.rect()).adjusted(
+                self.border_width / 2,
+                self.border_width / 2,
+                -self.border_width / 2,
+                -self.border_width / 2
+            )
 
-        rect = QRectF(self.rect()).adjusted(
-            self.border_width / 2,
-            self.border_width / 2,
-            -self.border_width / 2,
-            -self.border_width / 2
-        )
+            path = QPainterPath()
 
-        path = QPainterPath()
+            path.addRoundedRect(
+                rect,
+                self.border_radius,
+                self.border_radius
+            )
 
-        path.addRoundedRect(
-            rect,
-            self.border_radius,
-            self.border_radius
-        )
+            painter.setClipPath(path)
 
-        painter.setClipPath(path)
+            scaled = self.background.scaled(
+                self.size(),
+                Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                self.transform_mode  # was SmoothTransformation
+            )
 
-        scaled = self.background.scaled(
-            self.size(),
-            Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-            Qt.TransformationMode.SmoothTransformation
-        )
+            x = (self.width() - scaled.width()) // 2
+            y = (self.height() - scaled.height()) // 2
 
-        x = (self.width() - scaled.width()) // 2
-        y = (self.height() - scaled.height()) // 2
+            painter.drawPixmap(x, y, scaled)
 
-        painter.drawPixmap(x, y, scaled)
+            painter.setClipping(False)
 
-        painter.setClipping(False)
+            pen = QPen(self.border_color)
+            pen.setWidthF(self.border_width)
 
-        pen = QPen(self.border_color)
-        pen.setWidthF(self.border_width)
+            painter.setPen(pen)
+            painter.setBrush(Qt.BrushStyle.NoBrush)
 
-        painter.setPen(pen)
-        painter.setBrush(Qt.BrushStyle.NoBrush)
-
-        painter.drawPath(path)
-
+            painter.drawPath(path)
+        finally:
+            painter.end()
 
 # =====================================================
 # CUSTOM BACKGROUND WIDGETS
@@ -209,12 +208,74 @@ class CustomCameraFrameBackground(BackgroundPainter, QFrame):
     def __init__(self, parent=None):
 
         super().__init__(parent)
+        self.background = QPixmap()
 
+        self.border_radius = 0
+        self.border_width = 0
+        self.border_color = QColor("#643cbc")
         self.setup_background(
             "face_detection_photo.png",
             18,
             1
         )
+
+
+class CustomCaptureVideoFrameBackground(BackgroundPainter, QFrame):
+
+    detectedPersonesSignal = Signal(object, object, object)   # persons, faces, encodings
+    transform_mode = Qt.TransformationMode.FastTransformation   # see section 4
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.border_radius = 20
+        self.border_width = 2
+        self.border_color = QColor("#643cbc")
+
+        self.capture_thread = None
+        self.detect_thread = None
+        self.results = ([], [])        # (locations, persons)
+
+    def start_camera(self):
+        if self.capture_thread is not None:
+            return
+        self.capture_thread = CaptureThread(0, self)
+        self.capture_thread.frameReady.connect(self.on_frame)
+
+        self.detect_thread = DetectionThread(self.capture_thread, self)
+        self.detect_thread.detectionReady.connect(self.on_detection)
+
+        self.capture_thread.start()
+        self.detect_thread.start()
+
+    def stop_camera(self):
+        if self.detect_thread:
+            self.detect_thread.stop()
+        if self.capture_thread:
+            self.capture_thread.stop()
+        self.detect_thread = self.capture_thread = None
+        self.results = ([], [])
+
+    def on_detection(self, locations, persons, faces, encodings):
+        self.results = (locations, persons)
+        self.detectedPersonesSignal.emit(persons, faces, encodings)
+
+    def on_frame(self, frame):
+        locations, persons = self.results
+        for (top, right, bottom, left), person in zip(locations, persons):
+            color = (0, 255, 0) if person else (0, 0, 255)
+            label = person["full_name"] if person else "Unknown"
+            cv2.rectangle(frame, (left, top), (right, bottom), color, 2)
+            cv2.putText(frame, label, (left, max(top - 10, 15)),cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2)
+
+        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        h, w, ch = rgb.shape
+        image = QImage(rgb.data, w, h, ch * w, QImage.Format.Format_RGB888)
+        self.background = QPixmap.fromImage(image.copy())
+        self.update()
+
+    def closeEvent(self, event):
+        self.stop_camera()
+        super().closeEvent(event)
 
 
 class CustomResultCameraDetectionBackground(BackgroundPainter, QFrame):
@@ -230,6 +291,18 @@ class CustomResultCameraDetectionBackground(BackgroundPainter, QFrame):
             "transparent"
         )
 
+class CustomWaitingCameraDetectionBackground(BackgroundPainter, QFrame):
+
+    def __init__(self, parent=None):
+
+        super().__init__(parent)
+
+        self.setup_background(
+            "neonWaitingImageBackground_image.png",
+            18,
+            0,
+            "transparent"
+        )
 
 class CustomSecurityFrameBackground(BackgroundPainter, QFrame):
 
@@ -348,7 +421,7 @@ class FlipEffect(QGraphicsEffect):
 # AVATAR MANAGER
 # =====================================================
 
-def set_avatar(label, source, size=208, isRadius=True, radius=None):
+def set_avatar(label, source, size=208, isRadius=True, radius=None,isGlowing=True):
     src = to_pixmap(source)
 
     if src.isNull():
@@ -396,16 +469,17 @@ def set_avatar(label, source, size=208, isRadius=True, radius=None):
     label.setPixmap(out)
 
     # Avatar glow effect
-    glow = QGraphicsDropShadowEffect(label)
+    if isGlowing:
+        glow = QGraphicsDropShadowEffect(label)
 
-    glow.setBlurRadius(30)
-    glow.setOffset(0, 0)
+        glow.setBlurRadius(30)
+        glow.setOffset(0, 0)
 
-    glow.setColor(
-        QColor(46, 242, 176, 200)
-    )
+        glow.setColor(
+            QColor(46, 242, 176, 200)
+        )
 
-    label.setGraphicsEffect(glow)
+        label.setGraphicsEffect(glow)
 
 
 # =====================================================
@@ -465,6 +539,13 @@ class Selector(QObject):
                 return True
 
         return False
+
+    def add_item(self, item):
+        self.items.append(item)
+        item.setProperty("selected", False)
+        item.installEventFilter(self)
+        for child in item.findChildren(QWidget):
+            child.installEventFilter(self)
 
     def get_selected_item(self):
         return self.selected_item

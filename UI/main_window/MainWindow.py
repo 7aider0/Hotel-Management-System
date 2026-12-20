@@ -1,3 +1,7 @@
+import faulthandler, sys
+faulthandler.enable()
+sys.excepthook = lambda *a: sys.__excepthook__(*a)
+
 from PySide6.QtWidgets import QApplication, QMainWindow , QButtonGroup
 
 from UI.pages.ClientSearch.ClientSearchPage import ClientSearchPage
@@ -8,6 +12,7 @@ from UI.pages.CheckIn.CheckInPage import CheckInPage
 from UI.pages.Reports.ReportsPage import ReportsPage
 from UI.pages.Settings.SettingsPage import SettingsPage
 from UI.main_window.MainWindow_UI import Ui_MainWindow
+
 
 
 class MainWindow(QMainWindow):
@@ -43,7 +48,7 @@ class MainWindow(QMainWindow):
         self.group.addButton(self.ui.reportsBtn,5)
         self.group.addButton(self.ui.settingsBtn,6)
         self.group.idClicked.connect(self.navigatePages)
-        #self.group.idClicked.connect(self.ui.stackedWidget.setCurrentIndex)
+        #self.group.idClicked.connect(self.ui.sta ckedWidget.setCurrentIndex)
 
 
     def navigatePages(self, index):
@@ -56,7 +61,7 @@ class MainWindow(QMainWindow):
             case 5: self.ui.stackedWidget.setCurrentWidget(self.reportsPage)
             case 6: self.ui.stackedWidget.setCurrentWidget(self.settingsPage)
 
-app = QApplication([])
-window = MainWindow()
-window.show()
-app.exec()
+#app = QApplication([])
+#window = MainWindow()
+#window.show()
+#app.exec()

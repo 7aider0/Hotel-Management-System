@@ -37,9 +37,9 @@ class FaceIndex:
                 "passport": person["passport"],
                 "category": person["category"],
                 "status": person["status"],
+                "notes": person["notes"],
                 "created_at": person["created_at"],
             })
-
         if encodings:
             self.encodings = np.stack(encodings)
         else:
@@ -54,7 +54,6 @@ class FaceIndex:
         encoding = np.asarray(encoding, dtype=np.float32)
         # Compare with all cached embeddings locally
         distances = face_recognition.face_distance(self.encodings,encoding)
-        print(distances)
         best_index = np.argmin(distances)
         best_distance = float(distances[best_index])
 
@@ -63,14 +62,14 @@ class FaceIndex:
 
         return None
 
-    def EncodingImage(self, imagePath):
-        image = cv2.imread(imagePath)
-        small_image = cv2.resize(image, (0, 0), fx=0.25, fy=0.25)
+    def EncodingImage(self, image,isImageCv2=False):
+        frame = cv2.imread(image) if not isImageCv2 else image
+        small_image = cv2.resize(frame, (0, 0), fx=0.25, fy=0.25)
         rgb_image = cv2.cvtColor(small_image, cv2.COLOR_BGR2RGB)
         face_locations = face_recognition.face_locations(rgb_image, model="hog")
         face_encodings = face_recognition.face_encodings(rgb_image, face_locations)
 
-        annotated = image.copy()  # rectangles go here, crops stay clean
+        annotated = frame.copy()  # rectangles go here, crops stay clean
         faces = []
 
         for top, right, bottom, left in face_locations:
@@ -80,11 +79,11 @@ class FaceIndex:
             padding_y = int((bottom - top) * 0.20)
 
             left = max(0, left - padding_x)
-            right = min(image.shape[1], right + padding_x)
+            right = min(frame.shape[1], right + padding_x)
             top = max(0, top - padding_y)
-            bottom = min(image.shape[0], bottom + padding_y)
+            bottom = min(frame.shape[0], bottom + padding_y)
 
-            crop = image[top:bottom, left:right]
+            crop = frame[top:bottom, left:right]
             faces.append(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
 
             cv2.rectangle(annotated, (left, top), (right, bottom), (0, 255, 0), 2)
@@ -104,3 +103,26 @@ class FaceIndex:
             "category": person["category"],
             "status": person["status"]
         })
+
+    def detect(self, frame, scale=0.5):
+        small = cv2.resize(frame, (0, 0), fx=scale, fy=scale)
+        rgb = cv2.cvtColor(small, cv2.COLOR_BGR2RGB)
+
+        small_locations = face_recognition.face_locations(rgb, model="hog")
+        encodings = face_recognition.face_encodings(rgb, small_locations)
+
+        inv = 1.0 / scale
+        h, w = frame.shape[:2]
+        locations, faces = [], []
+
+        for top, right, bottom, left in small_locations:
+            top, right, bottom, left = [int(v * inv) for v in (top, right, bottom, left)]
+            locations.append((top, right, bottom, left))
+
+            px = int((right - left) * 0.15)
+            py = int((bottom - top) * 0.20)
+            crop = frame[max(0, top - py):min(h, bottom + py),
+            max(0, left - px):min(w, right + px)]
+            faces.append(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
+
+        return encodings, locations, faces

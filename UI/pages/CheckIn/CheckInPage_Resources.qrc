@@ -1,5 +1,36 @@
 <RCC>
   <qresource prefix="Images">
+    <file>../../Images/noCamera_icon.png</file>
+    <file>../../Images/dotRed_icon.png</file>
+    <file>../../Images/xCircle_icon.png</file>
+    <file>../../Images/record_dot_icon.png</file>
+    <file>../../Images/camera_off_icon.png</file>
+    <file>../../Images/photoCamera2_icon.png</file>
+    <file>../../Images/bedGlowing_icon.png</file>
+    <file>../../Images/rightAngle_icon.png</file>
+    <file>../../Images/check3_icon.png</file>
+    <file>../../Images/addFile_icon.png</file>
+    <file>../../Images/options_icon.png</file>
+    <file>../../Images/printer_icon.png</file>
+    <file>../../Images/checkPurple_icon.png</file>
+    <file>../../Images/user_icon.png</file>
+    <file>../../Images/email_icon.png</file>
+    <file>../../Images/bed2_icon.png</file>
+    <file>../../Images/bed3_icon.png</file>
+    <file>../../Images/billing_icon.png</file>
+    <file>../../Images/billing2_icon.png</file>
+    <file>../../Images/booking_icon.png</file>
+    <file>../../Images/booking2_icon.png</file>
+    <file>../../Images/calendar_icon.png</file>
+    <file>../../Images/call_icon.png</file>
+    <file>../../Images/group_icon.png</file>
+    <file>../../Images/group2_icon.png</file>
+    <file>../../Images/hotel_bell_icon.png</file>
+    <file>../../Images/international_passport_icon.png</file>
+    <file>../../Images/settings_icon.png</file>
+    <file>../../Images/users3_icon.png</file>
+    <file>../../Images/add_icon.png</file>
+    <file>../../Images/check2_icon.png</file>
     <file>../../Images/group_icon.png</file>
   </qresource>
 </RCC>
