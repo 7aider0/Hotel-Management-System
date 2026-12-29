@@ -40,6 +40,31 @@ def badge_style(rgb):
 def to_date(text):
     return datetime.strptime(text, "%Y-%m-%d").date()
 
+# worst first: the reservation shows the status that needs the most attention
+FACE_PRIORITY = ("missing", "photo_sent", "declined", "enrolled")
+
+
+def get_guests(r):
+    """All the persons of a reservation (can be an empty list)."""
+    return [item["person"] for item in r.get("reservation_persons") or []
+            if item.get("person")]
+
+
+def guests_title(guests):
+    """'Hiba Slouma', 'Hiba Slouma +2' or 'No guest'."""
+    if not guests:
+        return "No guest"
+    extra = f" +{len(guests) - 1}" if len(guests) > 1 else ""
+    return guests[0]["full_name"] + extra
+
+
+def face_summary(guests):
+    """Returns (worst face status, how many guests have it)."""
+    statuses = [p.get("face_status") or "missing" for p in guests]
+    for status in FACE_PRIORITY:
+        if status in statuses:
+            return status, statuses.count(status)
+    return "missing", 0
 
 class ReservationsPage(QWidget):
     def __init__(self):
@@ -67,6 +92,7 @@ class ReservationsPage(QWidget):
         for col, width in ((1, 85), (2, 165), (3, 135), (4, 125)):
             header.setSectionResizeMode(col, QHeaderView.Fixed)
             self.ui.reservationsTable.setColumnWidth(col, width)
+
 #Connect every button to a method
     def _connect_signals(self):
         ui = self.ui
@@ -124,24 +150,65 @@ class ReservationsPage(QWidget):
         self.render()
 
     def _filtered(self):
+
         rows = self.all_rows
         key = self.status_filter
+
+        # 1. Filter by status / face status
         if key == "face_missing":
-            rows = [r for r in rows if r["persons"]["face_status"] == "missing"
-                    and r["status"] in ("pending", "confirmed")]
+            rows = [
+                r for r in rows
+                if any(
+                    item.get("person")
+                    and item["person"].get("face_status") == "missing"
+                    for item in r.get("reservation_persons", [])
+                )
+                   and r["status"] in ("pending", "confirmed")
+            ]
+
         elif key != "all":
             rows = [r for r in rows if r["status"] == key]
 
+        # 2. Search by guest name, phone, room number or reservation code
         text = self.ui.searchInput.text().strip().lower()
-        if text:
-            rows = [r for r in rows if text in " ".join([
-                r["persons"]["full_name"], str(r["persons"].get("phone") or ""),
-                r["rooms"]["number"], r["code"]]).lower()]
 
+        if text:
+            filtered = []
+
+            for r in rows:
+
+                guests = [
+                    item["person"]
+                    for item in r.get("reservation_persons", [])
+                    if item.get("person")
+                ]
+
+                searchable = [
+                    r.get("code", ""),
+                    str(r.get("rooms", {}).get("number", "")),
+                ]
+
+                for person in guests:
+                    searchable.extend([
+                        person.get("full_name", ""),
+                        str(person.get("phone") or ""),
+                    ])
+
+                if text in " ".join(searchable).lower():
+                    filtered.append(r)
+
+            rows = filtered
+
+        # 3. Filter by selected calendar date
         if self.selected_date:
-            # calendar day
             day = self.selected_date.isoformat()
-            rows = [r for r in rows if r["check_in"] <= day <= r["check_out"]]
+
+            rows = [
+                r for r in rows
+                if r["check_in"] <= day <= r["check_out"]
+            ]
+        print(" -------------- _filtered  -----------------------")
+        print(rows)
         return sorted(rows, key=self._sort_key)
 
     @staticmethod
@@ -230,19 +297,20 @@ class ReservationsPage(QWidget):
         table.setRowCount(len(rows))
         today = date.today()
         select_row = None
+
         for i, r in enumerate(rows):
-            person, room = r["persons"], r["rooms"]
+            guests, room = get_guests(r), r["rooms"]
             ci, co = to_date(r["check_in"]), to_date(r["check_out"])
             nights = (co - ci).days
             finished = r["status"] in ("completed", "cancelled", "no_show")
 
             # empty items carry the selection colour + the reservation id
-            for col in range(3):
+            for col in range(5):
                 table.setItem(i, col, QTableWidgetItem(""))
             table.item(i, 0).setData(Qt.UserRole, r["id"])
 
-            phone = str(person.get("phone") or "")
-            table.setCellWidget(i, 0, self._text_cell(person["full_name"], phone or "No phone"))
+            phone = next((str(p["phone"]) for p in guests if p.get("phone")), "")
+            table.setCellWidget(i, 0, self._text_cell(guests_title(guests), phone or "No phone"))
             table.setCellWidget(i, 1, self._text_cell(room["number"], room["type"]))
 
             hint, color = self._stay_hint(r, ci, co, today)
@@ -252,10 +320,11 @@ class ReservationsPage(QWidget):
             table.setCellWidget(i, 2, self._text_cell(f"{ci:%d %b} → {co:%d %b}", second, raw_bottom=True))
 
             table.setCellWidget(i, 3, self._badge(*STATUS[r["status"]]))
-            table.setCellWidget(i, 4, self._face_cell(person["face_status"], finished))
+            table.setCellWidget(i, 4, self._face_cell(guests, finished))
             table.setRowHeight(i, ROW_HEIGHT)
             if r["id"] == self.selected_id:
                 select_row = i
+
         table.blockSignals(False)
         if select_row is not None:
             table.selectRow(select_row)
@@ -296,14 +365,18 @@ class ReservationsPage(QWidget):
         label.setAttribute(Qt.WA_TransparentForMouseEvents)
         return label
 
-    def _face_cell(self, face_status, finished):
-        """Enrolled = a quiet green tick. Only guests who need action get a badge."""
-        if finished:
+    def _face_cell(self, guests, finished):
+        """All enrolled = a quiet green tick. Otherwise a badge."""
+        status, count = face_summary(guests)
+        if finished or not guests:
             text, color = "—", "#6d69a3"
-        elif face_status == "enrolled":
+        elif status == "enrolled":
             text, color = "✓  Enrolled", "#35d7ad"
         else:
-            return self._badge(*FACE[face_status])
+            label_text, rgb = FACE[status]
+            if len(guests) > 1:
+                label_text += f" {count}/{len(guests)}"
+            return self._badge(label_text, rgb)
         label = QLabel(text)
         label.setStyleSheet(f'background: transparent; color: {color}; padding-left: 8px; font: 600 8pt "Inter";')
         label.setAttribute(Qt.WA_TransparentForMouseEvents)
@@ -372,19 +445,29 @@ class ReservationsPage(QWidget):
         if not r:
             return self._close_details()
         ui = self.ui
-        person = r["persons"]
+        guests_list = get_guests(r)
         ci, co = to_date(r["check_in"]), to_date(r["check_out"])
         nights = (co - ci).days
 
-        words = person["full_name"].split()
-        ui.detailAvatar.setText("".join(w[0] for w in words[:2]).upper())
-        ui.detailName.setText(person["full_name"])
-        stays = sum(1 for x in self.all_rows if x["persons"]["id"] == person["id"]
-                    and x["status"] in ("checked_in", "completed"))
-        ui.detailGuestInfo.setText(f"{stays} stay{'s' if stays != 1 else ''}" if stays else "First visit")
+        main = guests_list[0] if guests_list else None
+        name = main["full_name"] if main else "No guest"
+        ui.detailAvatar.setText("".join(w[0] for w in name.split()[:2]).upper())
+        ui.detailName.setText(guests_title(guests_list))
 
+        info = ""
+        if main:
+            stays = sum(1 for x in self.all_rows
+                        if x["status"] in ("checked_in", "completed")
+                        and any(p["id"] == main["id"] for p in get_guests(x)))
+            info = f"{stays} stay{'s' if stays != 1 else ''}" if stays else "First visit"
+            if len(guests_list) > 1:
+                info += " · with " + ", ".join(p["full_name"] for p in guests_list[1:])
+        ui.detailGuestInfo.setWordWrap(True)
+        ui.detailGuestInfo.setText(info)
+
+        face, _ = face_summary(guests_list)
         for label, (text, rgb) in ((ui.detailStatus, STATUS[r["status"]]),
-                                   (ui.detailFace, FACE[person["face_status"]])):
+                                   (ui.detailFace, FACE[face])):
             label.setText("●  " + text)
             label.setStyleSheet(badge_style(rgb))
 
@@ -392,7 +475,8 @@ class ReservationsPage(QWidget):
         if r["children"]:
             guests += f', {r["children"]} child{"ren" if r["children"] > 1 else ""}'
         ui.detailId.setText(r["code"])
-        ui.detailPhone.setText(str(person.get("phone") or "—"))
+        phone = next((str(p["phone"]) for p in guests_list if p.get("phone")), "—")
+        ui.detailPhone.setText(phone)
         ui.detailSource.setText(SOURCE[r["source"]])
         ui.detailRoom.setText(f'{r["rooms"]["number"]} · {r["rooms"]["type"]}')
         ui.detailStay.setText(f"{ci:%d %b} – {co:%d %b %Y} · {nights} night{'s' if nights > 1 else ''}")
@@ -419,20 +503,26 @@ class ReservationsPage(QWidget):
         ui.extendStayBtn.setVisible(status == "checked_in")
         ui.editCancelRow.setVisible(status in ("pending", "confirmed"))
 
+        guests = get_guests(r)
+        face, _ = face_summary(guests)
+
         note = ""
-        if arrives_today:
-            if r["persons"]["face_status"] == "enrolled":
-                note = "Arrives today. The camera will recognise him. If it does not, use manual check-in after checking his ID."
+        if not guests and status in ("pending", "confirmed"):
+            note = "No guest is linked to this reservation."
+            ui.cameraCheckInBtn.hide()
+            ui.manualCheckInBtn.hide()
+        elif arrives_today:
+            if face == "enrolled":
+                note = "Arrives today. The camera will recognise the guests. If it does not, check their ID and use manual check-in."
             else:
-                note = "Arrives today. Face not enrolled: check his ID, then capture his face (with his consent) at check-in."
+                note = "Arrives today. Some faces are not enrolled: check IDs, then capture faces (with consent) at check-in."
         elif status == "confirmed" and check_in < today:
             note = "The arrival date has passed and the guest never came."
         elif status in ("pending", "confirmed"):
-            face = r["persons"]["face_status"]
             if face == "photo_sent":
                 note = "Photo received. At arrival the camera compares it; the ID is still checked."
             elif face != "enrolled":
-                note = "No photo yet. The face will be captured with the camera at check-in."
+                note = "Some photos are missing. Faces will be captured with the camera at check-in."
         ui.detailNote.setText(note)
         ui.detailNote.setVisible(bool(note))
 
@@ -442,7 +532,8 @@ class ReservationsPage(QWidget):
         if not r:
             return
         answer = QMessageBox.question(
-            self, "Confirm", f'{question}\n\n{r["persons"]["full_name"]} · Room {r["rooms"]["number"]}')
+            self, "Confirm",
+            f'{question}\n\n{guests_title(get_guests(r))} · Room {r["rooms"]["number"]}')
         if answer != QMessageBox.Yes:
             return
         try:

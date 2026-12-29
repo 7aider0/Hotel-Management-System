@@ -30,19 +30,20 @@ def to_date(qd):
 
 
 class NewReservationDialog(QDialog):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, guests=None):
         super().__init__(parent)
+        self.locked_guests = guests or []   # guests recognized by the camera
+        self.guests = []                    # all guests from the database
         self.ui = Ui_NewReservationDialog()
         self.ui.setupUi(self)
 
         self.created_id = None
-        self.source = "phone" # "phone" or "walk_in"
-        self.photo_path = None # path of the photo chosen with "Import", or None
-        self.guests = []
+        self.source = "phone"        # "phone" or "walk_in"
+        self.photo_path = None       # path of the photo chosen with "Import", or None
         self.rooms = []
-        self.free_rooms = [] # rooms of the chosen type that are free
-        self.new_guest_mode = False # True when the receptionist is typing a NEW guest
-        self._new_guest_id = None   # guest already created if the reservation failed
+        self.free_rooms = []         # rooms of the chosen type that are free
+        self.new_guest_mode = False  # True when the receptionist is typing a NEW guest
+        self._new_guest_id = None    # guest already created if the reservation failed
 
         today = date.today()
         ui = self.ui
@@ -80,8 +81,12 @@ class NewReservationDialog(QDialog):
         ui.createBtn.clicked.connect(self._create)
 
         self._load_data()
-        self._set_source("phone")
 
+        if self.locked_guests:
+            ui.adultsSpin.setValue(len(self.locked_guests))
+            self._set_source("walk_in")     # they are standing at the desk
+        else:
+            self._set_source("phone")
 
     def _load_data(self):
         ui = self.ui
@@ -95,10 +100,19 @@ class NewReservationDialog(QDialog):
             return
 
         ui.guestCombo.clear()
-        for guest in self.guests:
-            text = guest["full_name"] + (f' · {guest["phone"]}' if guest.get("phone") else "")
-            ui.guestCombo.addItem(text, guest["id"])
-        ui.guestCombo.setCurrentIndex(-1)
+        if self.locked_guests:
+            names = ", ".join(g["full_name"] for g in self.locked_guests)
+            ui.guestCombo.addItem(names)
+            ui.guestCombo.setCurrentIndex(0)
+            ui.guestCombo.setToolTip(names)
+            ui.guestCombo.setEnabled(False)
+            ui.newGuestBtn.setEnabled(False)
+            ui.newGuestFrame.setVisible(False)
+        else:
+            for guest in self.guests:
+                text = guest["full_name"] + (f' · {guest["phone"]}' if guest.get("phone") else "")
+                ui.guestCombo.addItem(text, guest["id"])
+            ui.guestCombo.setCurrentIndex(-1)
 
         ui.roomTypeCombo.blockSignals(True)
         for room_type in sorted({r["type"] for r in self.rooms}):
@@ -110,7 +124,6 @@ class NewReservationDialog(QDialog):
             ui.createBtn.setEnabled(False)
         self._refresh_rooms()
 
-
     def _set_source(self, source):
         self.source = source
         ui = self.ui
@@ -120,12 +133,12 @@ class NewReservationDialog(QDialog):
         if walk_in:
             ui.checkInDate.setDate(to_qdate(date.today()))
         ui.checkInDate.setEnabled(not walk_in)
-        ui.idCheck.setVisible(walk_in)
-        ui.createBtn.setText("Create and check in" if walk_in else "Create reservation")
+        ui.idCheck.setVisible(walk_in and not self.locked_guests)
+        check_in_now = walk_in and not self.locked_guests
+        ui.createBtn.setText("Create and check in" if check_in_now else "Create reservation")
         ui.importBtn.setText("Import a photo" if walk_in else "Import the photo he sent")
         self._update_face()
         self._refresh_rooms()
-
 
     def _toggle_new_guest(self):
         self.new_guest_mode = not self.new_guest_mode
@@ -148,11 +161,23 @@ class NewReservationDialog(QDialog):
         return guest["face_status"] if guest else "missing"
 
     def _update_face(self, *_):
-
         ui = self.ui
+        muted = 'font: 400 8pt "Inter"; color: #9c98d5; background: transparent; border: none;'
+        warn = 'font: 500 8pt "Inter"; color: #fec13a; background: transparent; border: none;'
+
+        if self.locked_guests:
+            text, rgb = FACE["enrolled"]
+            ui.faceBadge.setText("●  " + text)
+            ui.faceBadge.setStyleSheet(badge_style(rgb))
+            ui.captureBtn.setVisible(False)
+            ui.importBtn.setVisible(False)
+            ui.consentCheck.setVisible(False)
+            ui.faceHint.setText("All guests were recognized by the camera.")
+            ui.faceHint.setStyleSheet(muted)
+            return
+
         walk_in = self.source == "walk_in"
-        status = self._face_status()
-        text, rgb = FACE[status]
+        text, rgb = FACE[self._face_status()]
         ui.faceBadge.setText("●  " + text)
         ui.faceBadge.setStyleSheet(badge_style(rgb))
 
@@ -165,8 +190,6 @@ class NewReservationDialog(QDialog):
         # Consent is asked only when we are going to keep a face.
         ui.consentCheck.setVisible(not already and (walk_in or bool(self.photo_path)))
 
-        muted = 'font: 400 8pt "Inter"; color: #9c98d5; background: transparent; border: none;'
-        warn = 'font: 500 8pt "Inter"; color: #fec13a; background: transparent; border: none;'
         if already:
             hint, style = "Face already saved: nothing to do. The camera will recognise this guest.", muted
         elif self.photo_path:
@@ -182,7 +205,7 @@ class NewReservationDialog(QDialog):
         ui.faceHint.setStyleSheet(style)
 
     def _capture_info(self):
-        #TODO
+        # TODO
         QMessageBox.information(
             self, "Capture with camera",
             "Live face capture is done in the check-in window (next one we build).\n"
@@ -197,7 +220,6 @@ class NewReservationDialog(QDialog):
         self.ui.photoLabel.setText("Photo: " + path.replace("\\", "/").split("/")[-1])
         self.ui.photoLabel.setVisible(True)
         self._update_face()
-
 
     def _on_check_in_changed(self, qdate):
         minimum = qdate.addDays(1)
@@ -229,9 +251,10 @@ class NewReservationDialog(QDialog):
         except Exception as error:
             print("Availability error:", error)
             ui.roomCombo.blockSignals(False)
+            self._update_summary()
+            # set after the summary, so that it is not overwritten
             ui.availabilityLabel.setText("Could not check availability.")
             ui.availabilityLabel.setStyleSheet('font: 9pt "Inter"; color: #f7565e; background: transparent;')
-            self._update_summary()
             return
 
         wanted = ui.roomTypeCombo.currentText()
@@ -255,7 +278,8 @@ class NewReservationDialog(QDialog):
             ui.totalLabel.setText("0 TND")
         elif room is None:
             ui.summaryLabel.setText(f"{nights} night{'s' if nights > 1 else ''}")
-            ui.availabilityLabel.setText("No free room of this type for these dates. Try other dates or another room type.")
+            ui.availabilityLabel.setText(
+                "No free room of this type for these dates. Try other dates or another room type.")
             ui.availabilityLabel.setStyleSheet(bad)
             ui.totalLabel.setText("0 TND")
         else:
@@ -265,7 +289,6 @@ class NewReservationDialog(QDialog):
             ui.availabilityLabel.setStyleSheet(ok)
             ui.totalLabel.setText(f"{nights * price:g} TND")
         ui.createBtn.setEnabled(room is not None and nights >= 1)
-
 
     def _error(self, message):
         self.ui.errorLabel.setText(message)
@@ -278,14 +301,14 @@ class NewReservationDialog(QDialog):
                 return "Enter the guest's full name."
             if self.source == "phone" and not ui.newGuestPhone.text().strip():
                 return "Enter the guest's phone number (we need to reach him)."
-        elif self._selected_guest() is None:
+        elif not self.locked_guests and self._selected_guest() is None:
             return "Select a guest, or create a new one."
         index = ui.roomCombo.currentIndex()
         if self._nights() < 1 or not (0 <= index < len(self.free_rooms)):
             return "Choose valid dates and an available room."
         if self.photo_path and not ui.consentCheck.isChecked():
             return "The guest must agree to the storage of their face before you add a photo."
-        if self.source == "walk_in" and not ui.idCheck.isChecked():
+        if self.source == "walk_in" and not self.locked_guests and not ui.idCheck.isChecked():
             return "Check the guest's ID card, then tick the box."
         return None
 
@@ -299,25 +322,27 @@ class NewReservationDialog(QDialog):
         room = self.free_rooms[ui.roomCombo.currentIndex()]
         nights = self._nights()
         try:
-            if self.new_guest_mode:
+            if self.locked_guests:
+                person_ids = [g["id"] for g in self.locked_guests]
+            elif self.new_guest_mode:
                 if self._new_guest_id is None:
                     guest = repo.create_guest(ui.newGuestName.text().strip(),
                                               ui.newGuestPhone.text().strip(),
                                               ui.newGuestPassport.text().strip())
                     self._new_guest_id = guest["id"]
-                person_id = self._new_guest_id
+                person_ids = [self._new_guest_id]
             else:
-                person_id = self._selected_guest()["id"]
+                person_ids = [self._selected_guest()["id"]]
 
             reservation = repo.create_reservation(
-                person_id=person_id,
+                persons_id=[] if self.locked_guests else person_ids,
                 room_id=room["id"],
                 check_in=to_date(ui.checkInDate.date()).isoformat(),
                 check_out=to_date(ui.checkOutDate.date()).isoformat(),
                 adults=ui.adultsSpin.value(),
                 children=ui.childrenSpin.value(),
                 source=self.source,
-                status="checked_in" if self.source == "walk_in" else "confirmed",
+                status="pending" if self.locked_guests else "checked_in" if self.source == "walk_in" else "confirmed",
                 total=nights * float(room["price_per_night"]),
                 notes=ui.notesInput.toPlainText().strip(),
             )
@@ -333,8 +358,8 @@ class NewReservationDialog(QDialog):
 
         if self.photo_path:
             try:
-                upload_person_photo(person_id, self.photo_path)
-                repo.set_face_status(person_id, "photo_sent")
+                upload_person_photo(person_ids[0], self.photo_path)
+                repo.set_face_status(person_ids[0], "photo_sent")
             except Exception as error:
                 QMessageBox.warning(
                     self, "Photo not saved",

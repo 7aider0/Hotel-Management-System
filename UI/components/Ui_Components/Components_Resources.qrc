@@ -1,5 +1,7 @@
 <RCC>
   <qresource prefix="images">
+    <file>../../Images/addUser_icon.png</file>
+    <file>../../Images/trash_icon.png</file>
     <file>../../Images/check2_icon.png</file>
     <file>../../Images/target_icon.png</file>
   </qresource>

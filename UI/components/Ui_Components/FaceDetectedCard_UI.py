@@ -59,10 +59,8 @@ class Ui_Form(object):
 "#faceDetectedCard * {\n"
 "	background-color : transparent\n"
 "}")
-        self.horizontalLayout_38 = QHBoxLayout(self.faceDetectedCard)
-        self.horizontalLayout_38.setSpacing(10)
-        self.horizontalLayout_38.setObjectName(u"horizontalLayout_38")
-        self.horizontalLayout_38.setContentsMargins(-1, 9, -1, 9)
+        self.horizontalLayout_3 = QHBoxLayout(self.faceDetectedCard)
+        self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
         self.avatar_label = QLabel(self.faceDetectedCard)
         self.avatar_label.setObjectName(u"avatar_label")
         self.avatar_label.setMinimumSize(QSize(100, 100))
@@ -71,7 +69,7 @@ class Ui_Form(object):
 "border-radius : 15px;")
         self.avatar_label.setScaledContents(True)
 
-        self.horizontalLayout_38.addWidget(self.avatar_label, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.horizontalLayout_3.addWidget(self.avatar_label)
 
         self.widget_37 = QWidget(self.faceDetectedCard)
         self.widget_37.setObjectName(u"widget_37")
@@ -115,7 +113,7 @@ class Ui_Form(object):
         self.horizontalLayout_39.addWidget(self.statusRecognized_label, 0, Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
 
 
-        self.verticalLayout_37.addWidget(self.status_widget)
+        self.verticalLayout_37.addWidget(self.status_widget, 0, Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
 
         self.accuracy_label = QPushButton(self.widget_37)
         self.accuracy_label.setObjectName(u"accuracy_label")
@@ -135,7 +133,38 @@ class Ui_Form(object):
         self.verticalLayout_37.addWidget(self.accuracy_label, 0, Qt.AlignmentFlag.AlignLeft)
 
 
-        self.horizontalLayout_38.addWidget(self.widget_37, 0, Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
+        self.horizontalLayout_3.addWidget(self.widget_37)
+
+        self.widget = QWidget(self.faceDetectedCard)
+        self.widget.setObjectName(u"widget")
+        self.horizontalLayout_2 = QHBoxLayout(self.widget)
+        self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
+        self.deleteFaceDetectedItem = QPushButton(self.widget)
+        self.deleteFaceDetectedItem.setObjectName(u"deleteFaceDetectedItem")
+        self.deleteFaceDetectedItem.setStyleSheet(u"background-color :#22216e;\n"
+"padding : 8px;\n"
+"border-radius : 15px")
+        icon1 = QIcon()
+        icon1.addFile(u":/images/Images/addUser_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.deleteFaceDetectedItem.setIcon(icon1)
+        self.deleteFaceDetectedItem.setIconSize(QSize(25, 25))
+
+        self.horizontalLayout_2.addWidget(self.deleteFaceDetectedItem)
+
+        self.AddToDatabaseFaceDetectedItem = QPushButton(self.widget)
+        self.AddToDatabaseFaceDetectedItem.setObjectName(u"AddToDatabaseFaceDetectedItem")
+        self.AddToDatabaseFaceDetectedItem.setStyleSheet(u"background-color :#22216e;\n"
+"padding : 8px;\n"
+"border-radius : 15px")
+        icon2 = QIcon()
+        icon2.addFile(u":/images/Images/trash_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.AddToDatabaseFaceDetectedItem.setIcon(icon2)
+        self.AddToDatabaseFaceDetectedItem.setIconSize(QSize(25, 25))
+
+        self.horizontalLayout_2.addWidget(self.AddToDatabaseFaceDetectedItem)
+
+
+        self.horizontalLayout_3.addWidget(self.widget, 0, Qt.AlignmentFlag.AlignRight)
 
 
         self.horizontalLayout.addWidget(self.faceDetectedCard)
@@ -153,5 +182,7 @@ class Ui_Form(object):
         self.status_label.setText("")
         self.statusRecognized_label.setText(QCoreApplication.translate("Form", u"Recognized", None))
         self.accuracy_label.setText(QCoreApplication.translate("Form", u" 99.2%", None))
+        self.deleteFaceDetectedItem.setText("")
+        self.AddToDatabaseFaceDetectedItem.setText("")
     # retranslateUi
 
